@@ -1,0 +1,11 @@
+name = "sunny-site"
+compatibility_date = "2026-09-01"
+workers_dev = false
+
+# 純靜態網站：用 Workers 靜態資源（assets）直接serve，
+# 唔需要 cloudflare tunnel、唔需要本機 origin 一直開住。
+assets = { directory = "." }
+
+routes = [
+  { pattern = "sunny.nexicornreform.dpdns.org", custom_domain = true }
+]

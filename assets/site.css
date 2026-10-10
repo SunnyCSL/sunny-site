@@ -31,7 +31,9 @@
 
   --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px; --s8:96px;
   --r:3px; --ease:cubic-bezier(.2,0,0,1); --t:240ms;
-  --rule:14px; --pad:max(24px,calc(var(--rule) + 16px)); --maxw:1312px; --bar:64px;
+  --rule:14px; --maxw:1312px; --bar:64px;
+  /* 文字唔可以貼邊：最少離開刻度尺 26px，闊螢幕再按 4.5vw 放大 */
+  --pad:max(calc(var(--rule) + 26px), 4.5vw);
 
   /* 製圖刻度（紫調，唔用灰） */
   --tick:rgba(167,139,250,.20);
@@ -132,11 +134,14 @@ body::after{right:0; transform:scaleX(-1)}
 }
 
 /* ---------- hero ---------- */
-.hero{padding:var(--s8) 0 var(--s7); position:relative}
-/* 極光暈：全站唯一「主角」光暈 */
+/* 🔴 一定要用 padding-block：用 padding 簡寫會覆蓋 .wrap 嘅左右 padding，
+   令文字貼邊（曾中過招）。 */
+.hero{padding-block:var(--s8) var(--s7); position:relative}
+/* 極光暈：全站唯一「主角」光暈
+   🔴 用 100% 唔可以用 110% —— 超過容器會令窄螢幕出現橫向滾動 */
 .hero::before{
   content:""; position:absolute; left:50%; top:-140px; transform:translateX(-50%);
-  width:min(920px,110%); height:460px; pointer-events:none; z-index:0;
+  width:min(920px,100%); height:460px; pointer-events:none; z-index:0;
   background:radial-gradient(60% 70% at 50% 40%,rgba(124,58,237,.30),rgba(124,58,237,0) 72%);
   filter:blur(6px);
 }
@@ -169,7 +174,8 @@ body::after{right:0; transform:scaleX(-1)}
 .meta dd{margin:0; color:var(--tx-1)}
 
 /* ---------- 區段 ---------- */
-.sec{padding:var(--s7) 0 0}
+/* 同樣用 padding-block，唔可以蓋走 .wrap 嘅左右 padding */
+.sec{padding-block:var(--s7) 0}
 .sec-head{display:flex; align-items:baseline; gap:var(--s4); flex-wrap:wrap}
 .sec-num{
   font-family:var(--mono); font-size:11px; letter-spacing:.16em; color:var(--violet-400); flex:none;
@@ -184,7 +190,7 @@ body::after{right:0; transform:scaleX(-1)}
 .sec-body strong{color:var(--violet-200); font-weight:600}
 
 /* ---------- 能力卡 ---------- */
-.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:1px;
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(248px,100%),1fr)); gap:1px;
   margin-top:var(--s5); background:var(--line); border:1px solid var(--line)}
 .card{
   background:var(--surf-1); padding:var(--s4);
@@ -225,7 +231,9 @@ body::after{right:0; transform:scaleX(-1)}
 /* ---------- 項目 ---------- */
 /* 6 個項目 → 340px 最小寬，桌面 3 欄（2 行填滿，唔會留空格）
    容器上限 1312px、內文 1252px → 3 欄；平板 2 欄；手機 1 欄。 */
-.projs{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:1px;
+/* 🔴 用 minmax(min(340px,100%),1fr)：容器窄過 340px 時個 track 可以縮，
+   唔會撐爆螢幕（純 minmax(340px,1fr) 係硬下限，窄機一定橫向滾動） */
+.projs{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr)); gap:1px;
   margin-top:var(--s5); background:var(--line); border:1px solid var(--line)}
 .proj{
   background:var(--surf-1); padding:var(--s4);
@@ -246,7 +254,7 @@ body::after{right:0; transform:scaleX(-1)}
 }
 
 /* ---------- 點心 · 牛奶妹 ---------- */
-.dogs{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:var(--s4); margin-top:var(--s5)}
+.dogs{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:var(--s4); margin-top:var(--s5)}
 .dog{
   background:var(--surf-1); border:1px solid var(--line); overflow:hidden;
   transition:border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
@@ -306,7 +314,7 @@ body::after{right:0; transform:scaleX(-1)}
 
 /* ---------- footer ---------- */
 .foot{
-  margin-top:var(--s7); padding:var(--s5) 0 var(--s7); border-top:1px solid var(--line);
+  margin-top:var(--s7); padding-block:var(--s5) var(--s7); border-top:1px solid var(--line);
   display:flex; justify-content:space-between; gap:var(--s3); flex-wrap:wrap;
   font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
   text-transform:uppercase; color:var(--tx-3);
@@ -314,7 +322,7 @@ body::after{right:0; transform:scaleX(-1)}
 
 /* ---------- 手機 ---------- */
 @media (max-width:860px){
-  :root{--rule:10px; --pad:26px; --bar:58px}
+  :root{--rule:10px; --bar:58px}
   .navlinks{display:none}
   .job{grid-template-columns:1fr; gap:var(--s2)}
   .job-when{padding-top:0}
@@ -322,7 +330,7 @@ body::after{right:0; transform:scaleX(-1)}
 }
 @media (max-width:520px){
   body{font-size:15.5px}
-  .hero{padding:var(--s6) 0 var(--s5)}
+  .hero{padding-block:var(--s6) var(--s5)}
   .hero::before{top:-90px; height:320px}
   .hero .lede{font-size:16px}
   .meta{gap:0 var(--s4); font-size:12.5px}

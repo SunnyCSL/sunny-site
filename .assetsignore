@@ -1,0 +1,16 @@
+# 🔴 唔好部署呢啲入去公開網站
+# wrangler 會喺 repo 根目錄寫 .wrangler/（快取＋帳戶資訊），一定要排除
+.wrangler
+wrangler.toml
+.assetsignore
+
+# git / repo metadata
+.git
+.github
+.gitignore
+
+# 本機用檔案
+README.md
+shots
+node_modules
+.DS_Store

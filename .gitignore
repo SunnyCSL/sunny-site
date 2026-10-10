@@ -3,3 +3,6 @@ shots/
 *.bak
 *.bak-*
 .DS_Store
+
+# wrangler 本機快取（含帳戶資訊），唔准 commit
+.wrangler/
