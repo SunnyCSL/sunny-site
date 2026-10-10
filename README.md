@@ -32,6 +32,26 @@ hero 名字。其餘元素一律降到 tint → surface → ghost，唔好再加
 所有文字一律用一般性描述（車輛認證／流程工程／自動化），**不含**公司名、
 客戶名、內部項目代號或任何基建資訊。改動前請保持這個原則。
 
+## 部署
+網站用 **Cloudflare Workers 靜態資源**（唔用 GitHub Pages 做正式入口）。
+
+```bash
+set -a; . ~/.hermes/.env; set +a   # 攞 CLOUDFLARE_API_TOKEN
+npx wrangler deploy
+```
+
+- 正式網址：https://sunny.nexicornreform.dpdns.org/
+- config：`wrangler.toml`（`assets = { directory = "." }` + custom_domain route）
+- 域名由 Cloudflare 簽 TLS，唔需要本機 origin／tunnel 常駐
+
+🔴 **陷阱**：`assets = { directory = "." }` 會連 wrangler 自己寫嘅 `.wrangler/`
+（內含 Cloudflare account id）一齊部署。`.assetsignore` **一定要**排除 `.wrangler`、
+`wrangler.toml`、`.git`、`README.md`、`shots`。改完必掃一次公開面：
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://sunny.nexicornreform.dpdns.org/.wrangler/cache/wrangler-account.json
+# 要 404
+```
+
 ## 上線前檢查
 ```bash
 # 敏感字
@@ -41,5 +61,5 @@ python3 -c "from PIL import Image; print(len(Image.open('assets/dimsum.jpg').get
 ```
 
 ## 未做
-- 未有正式 domain
 - 未有 OG 分享圖（social preview image）
+- GitHub Pages 仍然係 mirror（正式入口係自家 domain，已加 canonical 指向它）
