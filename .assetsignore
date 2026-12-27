@@ -2,6 +2,7 @@
 # wrangler 會喺 repo 根目錄寫 .wrangler/（快取＋帳戶資訊），一定要排除
 .wrangler
 wrangler.toml
+worker.js
 .assetsignore
 
 # git / repo metadata

@@ -1,11 +1,15 @@
 name = "sunny-site"
+main = "worker.js"
 compatibility_date = "2026-09-01"
 workers_dev = false
 
 # 純靜態網站：用 Workers 靜態資源（assets）直接serve，
 # 唔需要 cloudflare tunnel、唔需要本機 origin 一直開住。
-assets = { directory = "." }
+# run_worker_first：worker.js 先 301 舊址／www → sunnychanszelong.com，再 serve assets。
+assets = { directory = ".", binding = "ASSETS", run_worker_first = true }
 
 routes = [
+  { pattern = "sunnychanszelong.com", custom_domain = true },
+  { pattern = "www.sunnychanszelong.com", custom_domain = true },
   { pattern = "sunny.nexicornreform.dpdns.org", custom_domain = true }
 ]
