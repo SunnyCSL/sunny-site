@@ -40,15 +40,16 @@ set -a; . ~/.hermes/.env; set +a   # 攞 CLOUDFLARE_API_TOKEN
 npx wrangler deploy
 ```
 
-- 正式網址：https://sunny.nexicornreform.dpdns.org/
-- config：`wrangler.toml`（`assets = { directory = "." }` + custom_domain route）
+- 正式網址：https://sunnychanszelong.com/
+- 舊址（https://sunny.nexicornreform.dpdns.org/）同 www 由 `worker.js` 301 → apex
+- config：`wrangler.toml`（`main = "worker.js"`、`assets = { directory = ".", binding = "ASSETS", run_worker_first = true }` + 3 個 custom_domain route）
 - 域名由 Cloudflare 簽 TLS，唔需要本機 origin／tunnel 常駐
 
 🔴 **陷阱**：`assets = { directory = "." }` 會連 wrangler 自己寫嘅 `.wrangler/`
 （內含 Cloudflare account id）一齊部署。`.assetsignore` **一定要**排除 `.wrangler`、
 `wrangler.toml`、`.git`、`README.md`、`shots`。改完必掃一次公開面：
 ```bash
-curl -s -o /dev/null -w "%{http_code}\n" https://sunny.nexicornreform.dpdns.org/.wrangler/cache/wrangler-account.json
+curl -s -o /dev/null -w "%{http_code}\n" https://sunnychanszelong.com/.wrangler/cache/wrangler-account.json
 # 要 404
 ```
 
