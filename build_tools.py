@@ -233,6 +233,8 @@ CSS = r"""
 }
 """
 
+CSSLINK = '<link rel="stylesheet" href="/assets/tools.css">'
+
 HEAD = """<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -248,7 +250,7 @@ HEAD = """<!doctype html>
 <meta property="og:image" content="https://sunnychanszelong.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{css}">
-<style>{extra_css}</style>
+{extra_css}
 </head>
 <body>
 <header class="topbar">
@@ -313,27 +315,12 @@ def build_index():
   </div>
 </section>
 </main>
-<script>
-(function(){{
-  var btns = document.querySelectorAll('.chip');
-  var apps = document.querySelectorAll('.app');
-  btns.forEach(function(b){{
-    b.addEventListener('click', function(){{
-      btns.forEach(function(x){{ x.setAttribute('aria-pressed','false'); }});
-      b.setAttribute('aria-pressed','true');
-      var f = b.dataset.filter;
-      apps.forEach(function(a){{
-        a.hidden = !(f === 'all' || a.dataset.cat === f);
-      }});
-    }});
-  }});
-}})();
-</script>
+<script src="/assets/tools.js" defer></script>
 """
     title = "工具 · 陳思朗 Sunny Chan"
     desc = "陳思朗自建嘅工具：EV 認證、寵物、內容、系統工具，逐個有示範。"
     head = HEAD.format(title=esc(title), desc=esc(desc), canonical="https://sunnychanszelong.com/tools",
-                       css="/assets/site.css", home="/", extra_css=CSS)
+                       css="/assets/site.css", home="/", extra_css=CSSLINK)
     with open(os.path.join(ROOT, "tools.html"), "w", encoding="utf-8") as f:
         f.write(head + body + FOOT)
 
@@ -422,13 +409,33 @@ def build_detail(a, cats):
     desc = a["tag"]
     head = HEAD.format(title=esc(title), desc=esc(desc),
                        canonical=f'https://sunnychanszelong.com/tools/{a["slug"]}',
-                       css="/assets/site.css", home="/", extra_css=CSS)
+                       css="/assets/site.css", home="/", extra_css=CSSLINK)
     with open(os.path.join(OUT, f'{a["slug"]}.html'), "w", encoding="utf-8") as f:
         f.write(head + body + FOOT)
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    assets = os.path.join(ROOT, "assets")
+    os.makedirs(assets, exist_ok=True)
+    with open(os.path.join(assets, "tools.css"), "w", encoding="utf-8") as f:
+        f.write(CSS)
+    with open(os.path.join(assets, "tools.js"), "w", encoding="utf-8") as f:
+        f.write("""(function(){
+  var btns = document.querySelectorAll('.chip');
+  var apps = document.querySelectorAll('.app');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var f = b.dataset.filter;
+      apps.forEach(function(a){
+        a.hidden = !(f === 'all' || a.dataset.cat === f);
+      });
+    });
+  });
+})();
+""")
     build_index()
     for a in APPS:
         build_detail(a, CATS)

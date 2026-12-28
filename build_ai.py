@@ -251,7 +251,7 @@ HTML = f"""<!doctype html>
 <meta property="og:image" content="https://sunnychanszelong.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css">
-<style>{CSS}</style>
+<link rel="stylesheet" href="/assets/ai.css">
 </head>
 <body>
 
@@ -377,5 +377,8 @@ HTML = f"""<!doctype html>
 """
 
 if __name__ == "__main__":
+    import os
     open("ai.html", "w").write(HTML)
-    print("wrote ai.html", len(HTML))
+    os.makedirs("assets", exist_ok=True)
+    open("assets/ai.css", "w").write(CSS)
+    print("wrote ai.html", len(HTML), "assets/ai.css", len(CSS))
