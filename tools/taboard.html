@@ -59,6 +59,16 @@
 .tnode{display:flex; justify-content:space-between; margin-top:var(--s6); padding-top:var(--s4); border-top:1px solid var(--line); font-size:14px}
 .tnode a{color:var(--tx-2)}
 .tnode a:hover{color:var(--tx-1)}
+
+.fsec{padding:var(--s4) 0; border-top:1px solid var(--line)}
+.fsec:first-of-type{border-top:0; padding-top:0}
+.fsec h3{margin:0; font-size:17px; font-weight:600; color:var(--tx-1)}
+.fnum{font-family:var(--mono); font-size:11px; color:var(--violet-400); margin-right:8px; letter-spacing:.08em}
+.fdesc{margin:6px 0 0; color:var(--tx-2); max-width:62ch; font-size:14px}
+.ffulfil{margin:6px 0 0; color:var(--tx-3); font-size:13.5px; max-width:62ch}
+.ffulfil span{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--violet-300); border:1px solid var(--line-strong); border-radius:999px; padding:1px 8px; margin-right:8px}
+.demo.mini{max-width:560px; margin-top:var(--s3)}
+.demo.mini .drow{font-size:13.5px; padding:9px 14px}
 @media (max-width:520px){
   .thead{flex-direction:column; gap:var(--s3)}
   .drow{font-size:13px}
@@ -101,19 +111,7 @@
     <li>Python stdlib server · 單頁 HTML</li>
   </ul>
 
-  <section class="tsec">
-    <h2>Demo</h2>
-    <div class="demo" role="img" aria-label="類型評定進度板 示範畫面">
-      <div class="demo-bar"><i></i><i></i><i></i><span>類型評定進度板</span></div>
-      <div class="demo-body"><div class="drow"><span>M1 私家車 · 2024 批次</span><span class="dpill warn">待補文件</span></div><div class="drow"><span>N1 輕型貨車</span><span class="dpill ">審閱中</span></div><div class="drow"><span>的士</span><span class="dpill ok">已遞交</span></div><div class="drow"><span>預計完成 2027-01-15</span><span class="dpill ">示例</span></div></div>
-    </div>
-    <p class="dnote">示範畫面用假資料重繪；實際工具只喺內部網絡運行，唔會公開。</p>
-  </section>
-
-  <section class="tsec">
-    <h2>功能</h2>
-    <ul class="feats"><li>每宗申請一行：車型、狀態、下一步、預計日期</li><li>自動推算預計日期</li><li>連結 EV Dashboard 摘要</li><li>單一個案匯出 PNG／PDF 分享</li></ul>
-  </section>
+<section class="tsec"><h2>功能全覽</h2><section class="fsec"><h3><span class="fnum">01</span> 申請一覽（Register）</h3><p class="fdesc">每宗類型評定申請一行：車型、狀態、下一步、卡位、預計日期。</p><p class="ffulfil"><span>滿足</span>所有申請同一個表；問進度唔使自己拼。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>類型評定進度板 · Register</span></div><div class="demo-body"><div class="drow"><span>M1 私家車</span><span class="dpill ">審閱中</span></div><div class="drow"><span>N1 輕型貨車</span><span class="dpill warn">待補文件</span></div><div class="drow"><span>的士</span><span class="dpill ok">已遞交</span></div></div></div></section><section class="fsec"><h3><span class="fnum">02</span> 預計日期自動推算</h3><p class="fdesc">加工作天（跳過六、日）自動計預計完成日。</p><p class="ffulfil"><span>滿足</span>唔使每次問「幾時得」；有數可以講。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>類型評定進度板 · 預計</span></div><div class="demo-body"><div class="drow"><span>已收文件</span><span class="dpill ">計 3 工作天</span></div><div class="drow"><span>審閱</span><span class="dpill ">計 5 工作天</span></div><div class="drow"><span>預計完成</span><span class="dpill ok">2027-01-15</span></div></div></div></section><section class="fsec"><h3><span class="fnum">03</span> EV Dashboard 摘要整合</h3><p class="fdesc">拉 EV Dashboard 嘅 jobs 摘要；攞唔到都會 degrade，唔會成頁白。</p><p class="ffulfil"><span>滿足</span>一個板睇晒認證進度＋文件進度。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>類型評定進度板 · 摘要</span></div><div class="demo-body"><div class="drow"><span>EV Dashboard</span><span class="dpill ok">5 部車</span></div><div class="drow"><span>未完成</span><span class="dpill warn">2 部</span></div><div class="drow"><span>連線</span><span class="dpill ok">正常</span></div></div></div></section><section class="fsec"><h3><span class="fnum">04</span> 更新狀態 — append-only log</h3><p class="fdesc">改 stage／status／blocked_at，每次寫入 append-only log。</p><p class="ffulfil"><span>滿足</span>改過乜有記錄，唔會無聲無息變。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>類型評定進度板 · 變更</span></div><div class="demo-body"><div class="drow"><span>stage</span><span class="dpill ">Review</span></div><div class="drow"><span>blocked_at</span><span class="dpill warn">等廠方文件</span></div><div class="drow"><span>log</span><span class="dpill ok">已寫入</span></div></div></div></section><section class="fsec"><h3><span class="fnum">05</span> 「等你輸入」隊列</h3><p class="fdesc">add／edit／done／remove 待你輸入事項。</p><p class="ffulfil"><span>滿足</span>要你決定嘅嘢集中一列，唔會散落對話。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>類型評定進度板 · 隊列</span></div><div class="demo-body"><div class="drow"><span>等廠方證書</span><span class="dpill warn">待回</span></div><div class="drow"><span>等買家簽名</span><span class="dpill warn">待回</span></div><div class="drow"><span>已補資料</span><span class="dpill ok">✓</span></div></div></div></section><section class="fsec"><h3><span class="fnum">06</span> 單一個案匯出 PNG／PDF</h3><p class="fdesc">一宗申請一頁摘要，可以直接 share。</p><p class="ffulfil"><span>滿足</span>同事／廠方問，一撳就送。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>類型評定進度板 · 匯出</span></div><div class="demo-body"><div class="drow"><span>PNG 摘要</span><span class="dpill ok">已產生</span></div><div class="drow"><span>PDF</span><span class="dpill ok">已產生</span></div></div></div></section><section class="fsec"><h3><span class="fnum">07</span> 健康檢查</h3><p class="fdesc">GET /api/health 睇服務；任何一邊攞唔到資料都 gracefully degrade。</p><p class="ffulfil"><span>滿足</span>唔會因為一個來源死咗就成個板睇唔到。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>類型評定進度板 · 健康</span></div><div class="demo-body"><div class="drow"><span>server</span><span class="dpill ok">ok</span></div><div class="drow"><span>EV Dashboard</span><span class="dpill ok">ok</span></div></div></div></section><p class="dnote">示範畫面用假資料重繪；實際工具只喺內部網絡運行，唔會公開。</p></section>
 
   <section class="tsec">
     <h2>技術</h2>

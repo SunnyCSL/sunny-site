@@ -59,6 +59,16 @@
 .tnode{display:flex; justify-content:space-between; margin-top:var(--s6); padding-top:var(--s4); border-top:1px solid var(--line); font-size:14px}
 .tnode a{color:var(--tx-2)}
 .tnode a:hover{color:var(--tx-1)}
+
+.fsec{padding:var(--s4) 0; border-top:1px solid var(--line)}
+.fsec:first-of-type{border-top:0; padding-top:0}
+.fsec h3{margin:0; font-size:17px; font-weight:600; color:var(--tx-1)}
+.fnum{font-family:var(--mono); font-size:11px; color:var(--violet-400); margin-right:8px; letter-spacing:.08em}
+.fdesc{margin:6px 0 0; color:var(--tx-2); max-width:62ch; font-size:14px}
+.ffulfil{margin:6px 0 0; color:var(--tx-3); font-size:13.5px; max-width:62ch}
+.ffulfil span{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--violet-300); border:1px solid var(--line-strong); border-radius:999px; padding:1px 8px; margin-right:8px}
+.demo.mini{max-width:560px; margin-top:var(--s3)}
+.demo.mini .drow{font-size:13.5px; padding:9px 14px}
 @media (max-width:520px){
   .thead{flex-direction:column; gap:var(--s3)}
   .drow{font-size:13px}
@@ -101,19 +111,7 @@
     <li>Python stdlib server · 單頁 HTML · PWA</li>
   </ul>
 
-  <section class="tsec">
-    <h2>Demo</h2>
-    <div class="demo" role="img" aria-label="EV Dashboard 示範畫面">
-      <div class="demo-bar"><i></i><i></i><i></i><span>EV Dashboard · 今日</span></div>
-      <div class="demo-body"><div class="drow"><span>BYD SEAL · 18 張相</span><span class="dpill warn">已分類</span></div><div class="drow"><span>DENZA D9 · 26 張相</span><span class="dpill ">已補全</span></div><div class="drow"><span>XPENG G6 · 9 張相</span><span class="dpill ok">審閱中</span></div><div class="drow"><span>SKYWORTH K · 31 張相</span><span class="dpill ok">已出 PDF</span></div></div>
-    </div>
-    <p class="dnote">示範畫面用假資料重繪；實際工具只喺內部網絡運行，唔會公開。</p>
-  </section>
-
-  <section class="tsec">
-    <h2>功能</h2>
-    <ul class="feats"><li>階段追蹤：copied → classified → renamed → enriched → review → pdf</li><li>逐部車相片批處理：分類、改名、縮圖</li><li>每個階段一目了然，唔使追 Telegram</li><li>iPhone 友好 PWA</li></ul>
-  </section>
+<section class="tsec"><h2>功能全覽</h2><section class="fsec"><h3><span class="fnum">01</span> 階段追蹤 — 一部車一條 timeline</h3><p class="fdesc">每部車由收殼到出 PDF 分 7 個階段：Empty → Shell → Photos → Classified → Enriched → Review → PDF Done。自動判斷，可手動覆寫。</p><p class="ffulfil"><span>滿足</span>一眼睇到每部車停喺邊一步、仲差乜；唔使逐個問、唔使靠記憶。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>EV Dashboard · 階段</span></div><div class="demo-body"><div class="drow"><span>SKY-001</span><span class="dpill warn">📸 Photos</span></div><div class="drow"><span>SKY-002</span><span class="dpill ">🏷️ Classified</span></div><div class="drow"><span>SKY-003</span><span class="dpill ">🔬 Enriched</span></div><div class="drow"><span>SKY-004</span><span class="dpill warn">📋 Review</span></div><div class="drow"><span>SKY-005</span><span class="dpill ok">✅ PDF Done</span></div></div></div></section><section class="fsec"><h3><span class="fnum">02</span> 收相 — 手機直接上載</h3><p class="fdesc">車到咗即刻用 iPhone 影相／揀相上載；有上載清單、改名、刪除、覆寫舊檔（舊檔搬去 .deleted）。</p><p class="ffulfil"><span>滿足</span>影相嗰刻就入系統，唔使等返電腦、唔使經 WhatsApp 傳相。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>EV Dashboard · 收相</span></div><div class="demo-body"><div class="drow"><span>已上載</span><span class="dpill ok">18 張</span></div><div class="drow"><span>待上載</span><span class="dpill warn">6 張</span></div><div class="drow"><span>已改名</span><span class="dpill ">24 張</span></div></div></div></section><section class="fsec"><h3><span class="fnum">03</span> 分類＋改名 — 一次過處理成批相</h3><p class="fdesc">按拍攝角度／部位分類，再一整批改名；每格有標籤，錯了可以改。</p><p class="ffulfil"><span>滿足</span>唔使逐張開嚟改名；名稱統一，對文件唔會撈亂。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>EV Dashboard · 分類</span></div><div class="demo-body"><div class="drow"><span>左前 45°</span><span class="dpill ok">3 張</span></div><div class="drow"><span>電池艙</span><span class="dpill ok">5 張</span></div><div class="drow"><span>銘牌</span><span class="dpill warn">2 張</span></div><div class="drow"><span>未分類</span><span class="dpill warn">1 張</span></div></div></div></section><section class="fsec"><h3><span class="fnum">04</span> 資料補全 — 每格有出處嘅數字</h3><p class="fdesc">由相／PDF OCR 抽取資料：missing fields 檢查、needs-review、批量一致性核對；缺格即時標出，可標 N/A。</p><p class="ffulfil"><span>滿足</span>唔會漏填、唔會前後不一；同一份表重用都一致。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>EV Dashboard · 資料</span></div><div class="demo-body"><div class="drow"><span>Model</span><span class="dpill ok">已填</span></div><div class="drow"><span>Battery Capacity</span><span class="dpill warn">待補</span></div><div class="drow"><span>VIN</span><span class="dpill ok">已核</span></div><div class="drow"><span>Consistency</span><span class="dpill ok">一致</span></div></div></div></section><section class="fsec"><h3><span class="fnum">05</span> 審閱 — 逐格核對、未對上嘅相有得歸位</h3><p class="fdesc">needs-review 清單、unmatched 相片重新歸位、標籤（labels）、狀態覆寫。</p><p class="ffulfil"><span>滿足</span>冇一張相或一個數字無人理；改一次，全套文件跟住一致。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>EV Dashboard · 審閱</span></div><div class="demo-body"><div class="drow"><span>needs-review</span><span class="dpill warn">3 項</span></div><div class="drow"><span>unmatched 相片</span><span class="dpill warn">2 張</span></div><div class="drow"><span>已歸位</span><span class="dpill ok">24 張</span></div></div></div></section><section class="fsec"><h3><span class="fnum">06</span> 出 PDF ＋ E-mail 草稿</h3><p class="fdesc">按批次出 PDF；email 草稿、附件、發送狀態一鍵處理。</p><p class="ffulfil"><span>滿足</span>出報告同寄文件唔使分家；邊份寄過、邊份未寄一清二楚。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>EV Dashboard · 出 PDF</span></div><div class="demo-body"><div class="drow"><span>PDF 已出</span><span class="dpill ok">3 / 5 部</span></div><div class="drow"><span>Email 草稿</span><span class="dpill warn">2 封</span></div><div class="drow"><span>已寄出</span><span class="dpill ok">2 封</span></div></div></div></section><section class="fsec"><h3><span class="fnum">07</span> 批次操作＋復原</h3><p class="fdesc">批量建立、批量 submit、套用共同資料到其餘車（batch apply golden）、跨車分組排除、重跑一致性；每一步可還原（undo）＋層歷程（state layer / restore）。</p><p class="ffulfil"><span>滿足</span>一次改幾十部車唔使逐部撳；做錯有得 rollback，資料唔會一去冇回頭。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>EV Dashboard · 批次</span></div><div class="demo-body"><div class="drow"><span>選中車輛</span><span class="dpill ">4 部</span></div><div class="drow"><span>套用共同資料</span><span class="dpill ok">已套用</span></div><div class="drow"><span>可還原</span><span class="dpill ">3 步</span></div><div class="drow"><span>一致性重跑</span><span class="dpill ok">完成</span></div></div></div></section><p class="dnote">示範畫面用假資料重繪；實際工具只喺內部網絡運行，唔會公開。</p></section>
 
   <section class="tsec">
     <h2>技術</h2>

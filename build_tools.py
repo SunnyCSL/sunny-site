@@ -217,6 +217,16 @@ CSS = r"""
 .tnode{display:flex; justify-content:space-between; margin-top:var(--s6); padding-top:var(--s4); border-top:1px solid var(--line); font-size:14px}
 .tnode a{color:var(--tx-2)}
 .tnode a:hover{color:var(--tx-1)}
+
+.fsec{padding:var(--s4) 0; border-top:1px solid var(--line)}
+.fsec:first-of-type{border-top:0; padding-top:0}
+.fsec h3{margin:0; font-size:17px; font-weight:600; color:var(--tx-1)}
+.fnum{font-family:var(--mono); font-size:11px; color:var(--violet-400); margin-right:8px; letter-spacing:.08em}
+.fdesc{margin:6px 0 0; color:var(--tx-2); max-width:62ch; font-size:14px}
+.ffulfil{margin:6px 0 0; color:var(--tx-3); font-size:13.5px; max-width:62ch}
+.ffulfil span{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--violet-300); border:1px solid var(--line-strong); border-radius:999px; padding:1px 8px; margin-right:8px}
+.demo.mini{max-width:560px; margin-top:var(--s3)}
+.demo.mini .drow{font-size:13.5px; padding:9px 14px}
 @media (max-width:520px){
   .thead{flex-direction:column; gap:var(--s3)}
   .drow{font-size:13px}
@@ -333,6 +343,46 @@ def build_detail(a, cats):
         for l, r, c in a["demo"][1]
     )
     feats = "".join(f"<li>{esc(f)}</li>" for f in a["features"])
+    secs = SECTIONS.get(a["slug"])
+    if secs:
+        parts = []
+        for i, sec in enumerate(secs, 1):
+            srows = "".join(
+                f'<div class="drow"><span>{esc(l)}</span><span class="dpill {c}">{esc(r)}</span></div>'
+                for l, r, c in sec["demo"][1]
+            ) if sec.get("demo") else ""
+            sdemo = (f'<div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i>'
+                     f'<span>{esc(sec["demo"][0])}</span></div>'
+                     f'<div class="demo-body">{srows}</div></div>') if sec.get("demo") else ""
+            parts.append(
+                f'<section class="fsec">'
+                f'<h3><span class="fnum">{i:02d}</span> {esc(sec["t"])}</h3>'
+                f'<p class="fdesc">{esc(sec["d"])}</p>'
+                f'<p class="ffulfil"><span>滿足</span>{esc(sec["f"])}</p>'
+                f'{sdemo}</section>'
+            )
+        sections_html = (
+            '<section class="tsec"><h2>功能全覽</h2>'
+            + "".join(parts)
+            + '<p class="dnote">示範畫面用假資料重繪；實際工具只喺內部網絡運行，唔會公開。</p>'
+            + '</section>'
+        )
+    else:
+        sections_html = f"""
+  <section class="tsec">
+    <h2>Demo</h2>
+    <div class="demo" role="img" aria-label="{esc(a["name"])} 示範畫面">
+      <div class="demo-bar"><i></i><i></i><i></i><span>{esc(a["demo"][0])}</span></div>
+      <div class="demo-body">{rows}</div>
+    </div>
+    <p class="dnote">示範畫面用假資料重繪；實際工具只喺內部網絡運行，唔會公開。</p>
+  </section>
+
+  <section class="tsec">
+    <h2>功能</h2>
+    <ul class="feats">{feats}</ul>
+  </section>
+"""
     body = f"""
 <main class="wrap tdetail">
   <a class="back" href="/tools">← 全部工具</a>
@@ -349,19 +399,7 @@ def build_detail(a, cats):
     <li>{esc(a["stack"])}</li>
   </ul>
 
-  <section class="tsec">
-    <h2>Demo</h2>
-    <div class="demo" role="img" aria-label="{esc(a["name"])} 示範畫面">
-      <div class="demo-bar"><i></i><i></i><i></i><span>{esc(a["demo"][0])}</span></div>
-      <div class="demo-body">{rows}</div>
-    </div>
-    <p class="dnote">示範畫面用假資料重繪；實際工具只喺內部網絡運行，唔會公開。</p>
-  </section>
-
-  <section class="tsec">
-    <h2>功能</h2>
-    <ul class="feats">{feats}</ul>
-  </section>
+{sections_html}
 
   <section class="tsec">
     <h2>技術</h2>
@@ -403,6 +441,146 @@ def main():
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sm)
     print(f"wrote tools.html, {len(APPS)} detail pages, sitemap ({len(urls)} urls)")
+
+
+# ── 旗艦工具：逐個功能區段（功能 + 滿足乜 + sample）──────────────────
+SECTIONS = {
+    "evdash": [
+        dict(t="階段追蹤 — 一部車一條 timeline",
+             d="每部車由收殼到出 PDF 分 7 個階段：Empty → Shell → Photos → Classified → Enriched → Review → PDF Done。自動判斷，可手動覆寫。",
+             f="一眼睇到每部車停喺邊一步、仲差乜；唔使逐個問、唔使靠記憶。",
+             demo=("EV Dashboard · 階段", [("SKY-001", "📸 Photos", "warn"),
+                                             ("SKY-002", "🏷️ Classified", ""),
+                                             ("SKY-003", "🔬 Enriched", ""),
+                                             ("SKY-004", "📋 Review", "warn"),
+                                             ("SKY-005", "✅ PDF Done", "ok")])),
+        dict(t="收相 — 手機直接上載",
+             d="車到咗即刻用 iPhone 影相／揀相上載；有上載清單、改名、刪除、覆寫舊檔（舊檔搬去 .deleted）。",
+             f="影相嗰刻就入系統，唔使等返電腦、唔使經 WhatsApp 傳相。",
+             demo=("EV Dashboard · 收相", [("已上載", "18 張", "ok"),
+                                              ("待上載", "6 張", "warn"),
+                                              ("已改名", "24 張", "")])),
+        dict(t="分類＋改名 — 一次過處理成批相",
+             d="按拍攝角度／部位分類，再一整批改名；每格有標籤，錯了可以改。",
+             f="唔使逐張開嚟改名；名稱統一，對文件唔會撈亂。",
+             demo=("EV Dashboard · 分類", [("左前 45°", "3 張", "ok"),
+                                            ("電池艙", "5 張", "ok"),
+                                            ("銘牌", "2 張", "warn"),
+                                            ("未分類", "1 張", "warn")])),
+        dict(t="資料補全 — 每格有出處嘅數字",
+             d="由相／PDF OCR 抽取資料：missing fields 檢查、needs-review、批量一致性核對；缺格即時標出，可標 N/A。",
+             f="唔會漏填、唔會前後不一；同一份表重用都一致。",
+             demo=("EV Dashboard · 資料", [("Model", "已填", "ok"),
+                                            ("Battery Capacity", "待補", "warn"),
+                                            ("VIN", "已核", "ok"),
+                                            ("Consistency", "一致", "ok")])),
+        dict(t="審閱 — 逐格核對、未對上嘅相有得歸位",
+             d="needs-review 清單、unmatched 相片重新歸位、標籤（labels）、狀態覆寫。",
+             f="冇一張相或一個數字無人理；改一次，全套文件跟住一致。",
+             demo=("EV Dashboard · 審閱", [("needs-review", "3 項", "warn"),
+                                             ("unmatched 相片", "2 張", "warn"),
+                                             ("已歸位", "24 張", "ok")])),
+        dict(t="出 PDF ＋ E-mail 草稿",
+             d="按批次出 PDF；email 草稿、附件、發送狀態一鍵處理。",
+             f="出報告同寄文件唔使分家；邊份寄過、邊份未寄一清二楚。",
+             demo=("EV Dashboard · 出 PDF", [("PDF 已出", "3 / 5 部", "ok"),
+                                               ("Email 草稿", "2 封", "warn"),
+                                               ("已寄出", "2 封", "ok")])),
+        dict(t="批次操作＋復原",
+             d="批量建立、批量 submit、套用共同資料到其餘車（batch apply golden）、跨車分組排除、重跑一致性；每一步可還原（undo）＋層歷程（state layer / restore）。",
+             f="一次改幾十部車唔使逐部撳；做錯有得 rollback，資料唔會一去冇回頭。",
+             demo=("EV Dashboard · 批次", [("選中車輛", "4 部", ""),
+                                             ("套用共同資料", "已套用", "ok"),
+                                             ("可還原", "3 步", ""),
+                                             ("一致性重跑", "完成", "ok")])),
+    ],
+    "tareview": [
+        dict(t="文件揀選 — 專案／版本一頁睇",
+             d="頂欄揀專案同文件，顯示標題、版本、日期、意見數。",
+             f="你唔使記住邊份最新；打開就知。",
+             demo=("TA001 審閱台 · 文件", [("TA001_M1_v3", "3 條意見", "warn"),
+                                            ("TA001_M1_v2", "0 條", "ok"),
+                                            ("TA001_N1_v1", "1 條", "")])),
+        dict(t="PDF 連續捲動 — 逐頁 canvas",
+             d="PDF 逐頁 render（高 DPI、原比例），可上下連續捲動、縮放。",
+             f="唔使下載再開 Acrobat；睇嘅就係最終版。",
+             demo=("TA001 審閱台 · PDF", [("第 12 頁", "已標 1 條", ""),
+                                           ("第 13 頁", "—", ""),
+                                           ("第 14 頁", "已標 1 條", "")])),
+        dict(t="四種標註工具 — 圈位／螢光筆／pin／選取",
+             d="矩形圈選、半透明螢光筆、單點 pin、選取（手機 touch 都用得）。",
+             f="唔使打字形容位置：圈住就指到邊一格。",
+             demo=("TA001 審閱台 · 工具", [("圈選 rect", "已用 2 次", "ok"),
+                                            ("螢光筆", "已用 1 次", ""),
+                                            ("pin", "已用 1 次", ""),
+                                            ("選取", "—", "")])),
+        dict(t="文字＋語音留言 — 雙重確認",
+             d="畫完即刻彈留言氣泡：打字或者錄音；錄音自動轉文字（可改），原音保留。有框無字／有字無框 → 標紅阻止送出。",
+             f="你講一句等於寫好意見；雙重確認確保唔會睇錯位置。",
+             demo=("TA001 審閱台 · 留言", [("第 12 頁 · 圈位", "文字 ✓", "ok"),
+                                            ("第 14 頁 · 語音 0:23", "STT ✓", "ok"),
+                                            ("第 18 頁 · 只有框", "未完成", "warn")])),
+        dict(t="意見清單 — 跳頁、閃框、刪除",
+             d="左側逐條列出：頁數＋文字摘要；撳即跳去該頁並閃一閃個框；可刪除。",
+             f="一堆意見唔會亂；逐條處理完可以清走。",
+             demo=("TA001 審閱台 · 清單", [("p12 · Battery Capacity 錯", "跳到", ""),
+                                            ("p14 · 語音留言", "跳到", ""),
+                                            ("p18 · 已解決", "✓", "ok")])),
+        dict(t="送出即通知",
+             d="送出好評寫入 review JSON，經 webhook 通知（Telegram）；唔通時入 pending 排隊。",
+             f="送完一定有人跟；唔會漏。",
+             demo=("TA001 審閱台 · 送出", [("已送出", "review xxxx", "ok"),
+                                            ("通知", "已通知", "ok"),
+                                            ("pending", "0", "")])),
+        dict(t="手機都用得",
+             d="390×844 都用到：工具列唔遮 PDF、橫向無溢出。",
+             f="搭緊車都審到。",
+             demo=("TA001 審閱台 · 手機", [("390 × 844", "無橫向溢出", "ok"),
+                                            ("工具列", "唔遮 PDF", "ok")])),
+    ],
+    "taboard": [
+        dict(t="申請一覽（Register）",
+             d="每宗類型評定申請一行：車型、狀態、下一步、卡位、預計日期。",
+             f="所有申請同一個表；問進度唔使自己拼。",
+             demo=("類型評定進度板 · Register", [("M1 私家車", "審閱中", ""),
+                                                  ("N1 輕型貨車", "待補文件", "warn"),
+                                                  ("的士", "已遞交", "ok")])),
+        dict(t="預計日期自動推算",
+             d="加工作天（跳過六、日）自動計預計完成日。",
+             f="唔使每次問「幾時得」；有數可以講。",
+             demo=("類型評定進度板 · 預計", [("已收文件", "計 3 工作天", ""),
+                                              ("審閱", "計 5 工作天", ""),
+                                              ("預計完成", "2027-01-15", "ok")])),
+        dict(t="EV Dashboard 摘要整合",
+             d="拉 EV Dashboard 嘅 jobs 摘要；攞唔到都會 degrade，唔會成頁白。",
+             f="一個板睇晒認證進度＋文件進度。",
+             demo=("類型評定進度板 · 摘要", [("EV Dashboard", "5 部車", "ok"),
+                                              ("未完成", "2 部", "warn"),
+                                              ("連線", "正常", "ok")])),
+        dict(t="更新狀態 — append-only log",
+             d="改 stage／status／blocked_at，每次寫入 append-only log。",
+             f="改過乜有記錄，唔會無聲無息變。",
+             demo=("類型評定進度板 · 變更", [("stage", "Review", ""),
+                                              ("blocked_at", "等廠方文件", "warn"),
+                                              ("log", "已寫入", "ok")])),
+        dict(t="「等你輸入」隊列",
+             d="add／edit／done／remove 待你輸入事項。",
+             f="要你決定嘅嘢集中一列，唔會散落對話。",
+             demo=("類型評定進度板 · 隊列", [("等廠方證書", "待回", "warn"),
+                                              ("等買家簽名", "待回", "warn"),
+                                              ("已補資料", "✓", "ok")])),
+        dict(t="單一個案匯出 PNG／PDF",
+             d="一宗申請一頁摘要，可以直接 share。",
+             f="同事／廠方問，一撳就送。",
+             demo=("類型評定進度板 · 匯出", [("PNG 摘要", "已產生", "ok"),
+                                              ("PDF", "已產生", "ok")])),
+        dict(t="健康檢查",
+             d="GET /api/health 睇服務；任何一邊攞唔到資料都 gracefully degrade。",
+             f="唔會因為一個來源死咗就成個板睇唔到。",
+             demo=("類型評定進度板 · 健康", [("server", "ok", "ok"),
+                                              ("EV Dashboard", "ok", "ok")])),
+    ],
+}
 
 
 if __name__ == "__main__":

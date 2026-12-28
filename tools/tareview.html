@@ -59,6 +59,16 @@
 .tnode{display:flex; justify-content:space-between; margin-top:var(--s6); padding-top:var(--s4); border-top:1px solid var(--line); font-size:14px}
 .tnode a{color:var(--tx-2)}
 .tnode a:hover{color:var(--tx-1)}
+
+.fsec{padding:var(--s4) 0; border-top:1px solid var(--line)}
+.fsec:first-of-type{border-top:0; padding-top:0}
+.fsec h3{margin:0; font-size:17px; font-weight:600; color:var(--tx-1)}
+.fnum{font-family:var(--mono); font-size:11px; color:var(--violet-400); margin-right:8px; letter-spacing:.08em}
+.fdesc{margin:6px 0 0; color:var(--tx-2); max-width:62ch; font-size:14px}
+.ffulfil{margin:6px 0 0; color:var(--tx-3); font-size:13.5px; max-width:62ch}
+.ffulfil span{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--violet-300); border:1px solid var(--line-strong); border-radius:999px; padding:1px 8px; margin-right:8px}
+.demo.mini{max-width:560px; margin-top:var(--s3)}
+.demo.mini .drow{font-size:13.5px; padding:9px 14px}
 @media (max-width:520px){
   .thead{flex-direction:column; gap:var(--s3)}
   .drow{font-size:13px}
@@ -101,19 +111,7 @@
     <li>Python stdlib server · pdf.js · 單頁 HTML</li>
   </ul>
 
-  <section class="tsec">
-    <h2>Demo</h2>
-    <div class="demo" role="img" aria-label="TA001 審閱台 示範畫面">
-      <div class="demo-bar"><i></i><i></i><i></i><span>TA001 審閱台 · TA001_M1_v3.pdf</span></div>
-      <div class="demo-body"><div class="drow"><span>第 12 頁 · 圈住 Battery Capacity</span><span class="dpill ">留言 2</span></div><div class="drow"><span>第 14 頁 · 語音留言 0:23</span><span class="dpill warn">待回覆</span></div><div class="drow"><span>第 18 頁 · 已解決</span><span class="dpill ok">✓</span></div></div>
-    </div>
-    <p class="dnote">示範畫面用假資料重繪；實際工具只喺內部網絡運行，唔會公開。</p>
-  </section>
-
-  <section class="tsec">
-    <h2>功能</h2>
-    <ul class="feats"><li>PDF 逐頁瀏覽，直接圈住有問題嘅位置</li><li>文字或語音留言，兩樣齊才算一條有效意見</li><li>撳掣通知，回覆集中喺同一處</li><li>只讀 allowlist 內 PDF，唔准 path traversal</li></ul>
-  </section>
+<section class="tsec"><h2>功能全覽</h2><section class="fsec"><h3><span class="fnum">01</span> 文件揀選 — 專案／版本一頁睇</h3><p class="fdesc">頂欄揀專案同文件，顯示標題、版本、日期、意見數。</p><p class="ffulfil"><span>滿足</span>你唔使記住邊份最新；打開就知。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>TA001 審閱台 · 文件</span></div><div class="demo-body"><div class="drow"><span>TA001_M1_v3</span><span class="dpill warn">3 條意見</span></div><div class="drow"><span>TA001_M1_v2</span><span class="dpill ok">0 條</span></div><div class="drow"><span>TA001_N1_v1</span><span class="dpill ">1 條</span></div></div></div></section><section class="fsec"><h3><span class="fnum">02</span> PDF 連續捲動 — 逐頁 canvas</h3><p class="fdesc">PDF 逐頁 render（高 DPI、原比例），可上下連續捲動、縮放。</p><p class="ffulfil"><span>滿足</span>唔使下載再開 Acrobat；睇嘅就係最終版。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>TA001 審閱台 · PDF</span></div><div class="demo-body"><div class="drow"><span>第 12 頁</span><span class="dpill ">已標 1 條</span></div><div class="drow"><span>第 13 頁</span><span class="dpill ">—</span></div><div class="drow"><span>第 14 頁</span><span class="dpill ">已標 1 條</span></div></div></div></section><section class="fsec"><h3><span class="fnum">03</span> 四種標註工具 — 圈位／螢光筆／pin／選取</h3><p class="fdesc">矩形圈選、半透明螢光筆、單點 pin、選取（手機 touch 都用得）。</p><p class="ffulfil"><span>滿足</span>唔使打字形容位置：圈住就指到邊一格。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>TA001 審閱台 · 工具</span></div><div class="demo-body"><div class="drow"><span>圈選 rect</span><span class="dpill ok">已用 2 次</span></div><div class="drow"><span>螢光筆</span><span class="dpill ">已用 1 次</span></div><div class="drow"><span>pin</span><span class="dpill ">已用 1 次</span></div><div class="drow"><span>選取</span><span class="dpill ">—</span></div></div></div></section><section class="fsec"><h3><span class="fnum">04</span> 文字＋語音留言 — 雙重確認</h3><p class="fdesc">畫完即刻彈留言氣泡：打字或者錄音；錄音自動轉文字（可改），原音保留。有框無字／有字無框 → 標紅阻止送出。</p><p class="ffulfil"><span>滿足</span>你講一句等於寫好意見；雙重確認確保唔會睇錯位置。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>TA001 審閱台 · 留言</span></div><div class="demo-body"><div class="drow"><span>第 12 頁 · 圈位</span><span class="dpill ok">文字 ✓</span></div><div class="drow"><span>第 14 頁 · 語音 0:23</span><span class="dpill ok">STT ✓</span></div><div class="drow"><span>第 18 頁 · 只有框</span><span class="dpill warn">未完成</span></div></div></div></section><section class="fsec"><h3><span class="fnum">05</span> 意見清單 — 跳頁、閃框、刪除</h3><p class="fdesc">左側逐條列出：頁數＋文字摘要；撳即跳去該頁並閃一閃個框；可刪除。</p><p class="ffulfil"><span>滿足</span>一堆意見唔會亂；逐條處理完可以清走。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>TA001 審閱台 · 清單</span></div><div class="demo-body"><div class="drow"><span>p12 · Battery Capacity 錯</span><span class="dpill ">跳到</span></div><div class="drow"><span>p14 · 語音留言</span><span class="dpill ">跳到</span></div><div class="drow"><span>p18 · 已解決</span><span class="dpill ok">✓</span></div></div></div></section><section class="fsec"><h3><span class="fnum">06</span> 送出即通知</h3><p class="fdesc">送出好評寫入 review JSON，經 webhook 通知（Telegram）；唔通時入 pending 排隊。</p><p class="ffulfil"><span>滿足</span>送完一定有人跟；唔會漏。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>TA001 審閱台 · 送出</span></div><div class="demo-body"><div class="drow"><span>已送出</span><span class="dpill ok">review xxxx</span></div><div class="drow"><span>通知</span><span class="dpill ok">已通知</span></div><div class="drow"><span>pending</span><span class="dpill ">0</span></div></div></div></section><section class="fsec"><h3><span class="fnum">07</span> 手機都用得</h3><p class="fdesc">390×844 都用到：工具列唔遮 PDF、橫向無溢出。</p><p class="ffulfil"><span>滿足</span>搭緊車都審到。</p><div class="demo mini"><div class="demo-bar"><i></i><i></i><i></i><span>TA001 審閱台 · 手機</span></div><div class="demo-body"><div class="drow"><span>390 × 844</span><span class="dpill ok">無橫向溢出</span></div><div class="drow"><span>工具列</span><span class="dpill ok">唔遮 PDF</span></div></div></div></section><p class="dnote">示範畫面用假資料重繪；實際工具只喺內部網絡運行，唔會公開。</p></section>
 
   <section class="tsec">
     <h2>技術</h2>
