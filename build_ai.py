@@ -106,6 +106,31 @@ MEM = [
 ]
 
 
+CHANNELS = [
+    ("Instagram · 寵物健康", "@cowpetcare",
+     "寵物健康線。廣東話旁白、15–30 秒、一條片講一點。選題、寫稿、配音、剪片、封面、caption、發帖、回留言同 DM 都係 agent 做；每條要過語言閘同 QA 先出街。",
+     "廣東話 · 每週 1–2 條"),
+    ("YouTube · 寵物健康", "CowPetCare",
+     "同一個 IP 嘅英文長線：40–60 秒、英文旁白同 SEO，用嚟食搜尋流量。",
+     "English · 每週 3 條"),
+    ("Instagram · 第二品牌", "@oddorbithq（Odd Orbit）",
+     "第二個品牌嘅實驗線，試多代理流水線：題材 → 出片 → QA → 發佈。",
+     "實驗中"),
+    ("Facebook Page · 品牌", "Team Dragon 添龍汽車",
+     "添龍汽車品牌 Page：出帖、圖、回覆，同品牌官網一套口徑。",
+     "品牌 Page"),
+]
+
+
+def chans_html():
+    out = []
+    for cp, name, desc, meta in CHANNELS:
+        out.append(f'<div class="chan"><div class="cp">{esc(cp)}</div>'
+                   f'<h3>{esc(name)}</h3><p>{esc(desc)}</p>'
+                   f'<div class="cmeta">{esc(meta)}</div></div>')
+    return "\n".join(out)
+
+
 def mem_html():
     rows = []
     for code, name, desc, rule in MEM:
@@ -152,6 +177,14 @@ CSS = """
   .loopsvg .ring{animation:none}
   .loopsvg .dot{display:none}
 }
+
+/* channels */
+.chans{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:var(--s3); max-width:900px}
+.chan{border:1px solid var(--line); background:var(--surf-1); border-radius:var(--r); padding:var(--s4)}
+.chan .cp{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--pop); text-transform:uppercase}
+.chan h3{margin:6px 0 0; font-size:17px; color:var(--tx-1)}
+.chan p{margin:8px 0 0; font-size:13.5px; color:var(--tx-3); line-height:1.7}
+.chan .cmeta{margin-top:var(--s3); padding-top:var(--s3); border-top:1px solid var(--line); font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--tx-3)}
 
 /* 記憶階梯 */
 .mem{max-width:760px; display:grid; gap:6px}
@@ -276,7 +309,15 @@ HTML = f"""<!doctype html>
 </section>
 
 <section class="wrap ai-sec">
-  <h2><span class="n">04</span>一日點用</h2>
+  <h2><span class="n">04</span>交咗俾 agent 管嘅 channel</h2>
+  <p class="intro">以下幾個帳號，由選題到回留言都係 agent 做；我定方向、睇數、守紅線。</p>
+  <div class="chans">
+{chans_html()}
+  </div>
+</section>
+
+<section class="wrap ai-sec">
+  <h2><span class="n">05</span>一日點用</h2>
   <ul class="day">
     <li><span class="t">07:00</span><p>未起身，夜間跑完嘅報告同待處理清單已經喺度。冇嘢就唔會嘈我。</p></li>
     <li><span class="t">08:30</span><p>揸車途中用語音講幾句，變成一堆任務；返到公司已經開咗工。</p></li>
@@ -287,7 +328,7 @@ HTML = f"""<!doctype html>
 </section>
 
 <section class="wrap ai-sec">
-  <h2><span class="n">05</span>生活同工業，同一個結構</h2>
+  <h2><span class="n">06</span>生活同工業，同一個結構</h2>
   <p class="intro">表面兩回事，底層都係同一條：輸入 → 資料化 → 檢查 → 狀態 → 閘 → 通知 → 留底。</p>
   <table class="cmp">
     <thead><tr><th>生活</th><th>工業</th></tr></thead>
@@ -302,7 +343,7 @@ HTML = f"""<!doctype html>
 </section>
 
 <section class="wrap ai-sec">
-  <h2><span class="n">06</span>用落去，我學到嘅</h2>
+  <h2><span class="n">07</span>用落去，我學到嘅</h2>
   <ul class="lessons">
     <li><b>好嘅提示詞，救唔到爛嘅流程。</b>問題多數唔係模型唔夠醒，而係工序本身冇定義清楚、冇標準、冇留底。</li>
     <li><b>模型係消耗品，檔案唔係。</b>模型會換、價錢會變；最值錢係你自己嗰套做過、對過、寫低咗嘅知識同流程。</li>
