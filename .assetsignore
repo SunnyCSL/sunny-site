@@ -15,3 +15,6 @@ README.md
 shots
 node_modules
 .DS_Store
+
+# 建置腳本
+build_tools.py

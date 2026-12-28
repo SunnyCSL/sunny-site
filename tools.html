@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具 · 陳思朗 Sunny Chan</title>
+<meta name="description" content="陳思朗自建嘅工具：EV 認證、寵物、內容、系統工具，逐個有示範。">
+<link rel="canonical" href="https://sunnychanszelong.com/tools">
+<meta property="og:type" content="website">
+<meta property="og:title" content="工具 · 陳思朗 Sunny Chan">
+<meta property="og:description" content="陳思朗自建嘅工具：EV 認證、寵物、內容、系統工具，逐個有示範。">
+<meta property="og:url" content="https://sunnychanszelong.com/tools">
+<meta property="og:image" content="https://sunnychanszelong.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* ---------- tools / app store ---------- */
+.t-hero{padding-block:var(--s6) var(--s4)}
+.t-hero h1{margin:var(--s3) 0 0; font-size:clamp(34px,6vw,56px); font-weight:600; letter-spacing:-.01em; color:var(--tx-1)}
+.t-hero .lede{margin:var(--s3) 0 0; max-width:58ch; color:var(--tx-2)}
+.t-stat{margin-top:var(--s4); font-family:var(--mono); font-size:12.5px; letter-spacing:.08em; color:var(--tx-3)}
+.chips{display:flex; flex-wrap:wrap; gap:var(--s2); margin:var(--s4) 0 var(--s5); padding:0; list-style:none}
+.chip{font:inherit; font-size:13px; padding:6px 14px; border:1px solid var(--line-strong); border-radius:999px; background:transparent; color:var(--tx-2); cursor:pointer}
+.chip:hover{color:var(--tx-1)}
+.chip[aria-pressed="true"]{background:var(--violet-600); border-color:var(--violet-600); color:#fff}
+.apps{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:var(--s3); margin-bottom:var(--s7)}
+.app{display:flex; gap:var(--s3); padding:var(--s4) var(--s3); border:1px solid var(--line); border-radius:var(--r); background:var(--surf-1); color:inherit; text-decoration:none; transition:border-color var(--t) var(--ease), background var(--t) var(--ease)}
+.app:hover{border-color:var(--line-strong); background:var(--surf-2)}
+.app[hidden]{display:none}
+.icon{width:52px; height:52px; flex:none; border-radius:12px; display:grid; place-items:center; font-family:var(--mono); font-size:15px; letter-spacing:.04em; color:var(--violet-200); background:linear-gradient(135deg,var(--surf-3),var(--surf-2)); border:1px solid var(--line-strong)}
+.icon.big{width:76px; height:76px; font-size:20px; border-radius:16px}
+.app h3{margin:0; font-size:16px; font-weight:600; color:var(--tx-1)}
+.app p{margin:4px 0 0; font-size:13.5px; line-height:1.6; color:var(--tx-3)}
+.app .ameta{margin-top:8px; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--tx-3)}
+
+/* detail */
+.tdetail{padding-block:var(--s5) var(--s7)}
+.back{font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--tx-3); text-decoration:none}
+.back:hover{color:var(--tx-1)}
+.thead{display:flex; gap:var(--s4); align-items:flex-start; margin-top:var(--s5)}
+.thead h1{margin:0; font-size:clamp(28px,5vw,44px); font-weight:600; color:var(--tx-1); line-height:1.15}
+.thead .tag{margin:var(--s2) 0 0; max-width:56ch; color:var(--tx-2)}
+.tchips{list-style:none; display:flex; flex-wrap:wrap; gap:var(--s2); padding:0; margin:var(--s4) 0 0}
+.tchips li{font-family:var(--mono); font-size:11px; letter-spacing:.05em; padding:4px 10px; border:1px solid var(--line-strong); border-radius:999px; color:var(--tx-2)}
+.tsec{margin-top:var(--s6)}
+.tsec h2{font-size:12px; font-family:var(--mono); letter-spacing:.14em; color:var(--tx-3); font-weight:400; margin:0 0 var(--s3); text-transform:uppercase}
+.feats{margin:0; padding-left:18px; color:var(--tx-2); max-width:70ch}
+.feats li{margin:6px 0}
+.demo{border:1px solid var(--line-strong); border-radius:8px; background:var(--ink-850); overflow:hidden; max-width:640px}
+.demo-bar{display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; color:var(--tx-3)}
+.demo-bar i{width:9px; height:9px; border-radius:50%; background:var(--surf-3); display:inline-block}
+.demo-body{padding:6px 0}
+.drow{display:flex; justify-content:space-between; gap:var(--s3); padding:11px 16px; border-bottom:1px solid var(--line); font-size:14px; color:var(--tx-1)}
+.drow:last-child{border-bottom:0}
+.dpill{font-family:var(--mono); font-size:11px; letter-spacing:.04em; color:var(--tx-3); padding:2px 9px; border:1px solid var(--line); border-radius:999px; white-space:nowrap}
+.dpill.ok{color:#86efac; border-color:rgba(134,239,172,.35)}
+.dpill.warn{color:#fcd34d; border-color:rgba(252,211,77,.35)}
+.dnote{margin:var(--s2) 0 0; font-size:12.5px; color:var(--tx-3)}
+.tnode{display:flex; justify-content:space-between; margin-top:var(--s6); padding-top:var(--s4); border-top:1px solid var(--line); font-size:14px}
+.tnode a{color:var(--tx-2)}
+.tnode a:hover{color:var(--tx-1)}
+@media (max-width:520px){
+  .thead{flex-direction:column; gap:var(--s3)}
+  .drow{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <span class="brand">
+      <span class="mono">陳</span>
+      <span>
+        <span class="brand-t1">陳思朗</span><br>
+        <span class="brand-t2">Sunny Chan</span>
+      </span>
+    </span>
+    <nav class="navlinks">
+      <a href="/#about">關於</a>
+      <a href="/#work">工作</a>
+      <a href="/#projects">項目</a>
+      <a href="/tools">工具</a>
+      <a href="/#dogs">點心 · 牛奶妹</a>
+    </nav>
+    <a class="btn" href="/#contact">聯絡</a>
+  </div>
+</header>
+
+<main>
+<section class="wrap t-hero">
+  <p class="kicker">TOOLS · 工具</p>
+  <h1>我起嘅工具</h1>
+  <p class="lede">我自己寫、日常真係用緊嘅工具。每一樣都有示範版本 —— 示範入面全部係假資料，唔含任何客戶、品牌或個人資料。</p>
+  <p class="t-stat">15 個工具 · 4 個類別</p>
+  <ul class="chips" id="chips"><li><button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button></li><li><button class="chip" type="button" data-filter="ev" aria-pressed="false">車輛認證</button></li><li><button class="chip" type="button" data-filter="pet" aria-pressed="false">寵物</button></li><li><button class="chip" type="button" data-filter="content" aria-pressed="false">內容</button></li><li><button class="chip" type="button" data-filter="sys" aria-pressed="false">系統工具</button></li></ul>
+  <div class="apps" id="apps">
+    <a class="app" href="/tools/evdash" data-cat="ev"><span class="icon">EV</span><span><h3>EV Dashboard</h3><p>EV 認證流程嘅單一入口：收相、分類、改名、資料補全、審閱、出 PDF，一部車一條 timeline。</p><span class="ameta">v2 · 車輛認證</span></span></a><a class="app" href="/tools/tareview" data-cat="ev"><span class="icon">TA</span><span><h3>TA001 審閱台</h3><p>喺 PDF 上面直接圈位＋文字或語音留言；位置＋內容雙重確認先算一條有效意見。</p><span class="ameta">v1 · 車輛認證</span></span></a><a class="app" href="/tools/taboard" data-cat="ev"><span class="icon">TB</span><span><h3>類型評定進度板</h3><p>所有類型評定申請一覽：狀態、下一步、預計日期；單一個案可匯出 PNG／PDF。</p><span class="ameta">v1 · 車輛認證</span></span></a><a class="app" href="/tools/rm" data-cat="ev"><span class="icon">RM</span><span><h3>RM 文件檢驗</h3><p>註冊製造商（RM）13 項 Checklist、文件版本追蹤、文字檢驗（術語／簽署人／一致性）。</p><span class="ameta">v1.0 · 車輛認證</span></span></a><a class="app" href="/tools/ta001tool" data-cat="ev"><span class="icon">T1</span><span><h3>TA001 雙欄核對工具</h3><p>左邊證據報告、右邊官方表格；撳表格一格，左邊即刻跳去來源並高亮。</p><span class="ameta">v1 · 車輛認證</span></span></a><a class="app" href="/tools/dn" data-cat="ev"><span class="icon">DN</span><span><h3>汽車交付單生成器</h3><p>輸入車輛資料，自動出汽車交付單；資料齊就一鍵出 PDF。</p><span class="ameta">v1 · 車輛認證</span></span></a><a class="app" href="/tools/petmed" data-cat="pet"><span class="icon">PM</span><span><h3>寵物管家</h3><p>寵物用藥追蹤：藥物、劑量、時間表同紀錄，唔會漏咗餵藥。</p><span class="ameta">v1 · 寵物</span></span></a><a class="app" href="/tools/study" data-cat="pet"><span class="icon">ST</span><span><h3>考試溫書</h3><p>寵物美容考試題庫：逐題溫習、背誦卡、模擬試卷。</p><span class="ameta">v1 · 寵物</span></span></a><a class="app" href="/tools/cowpetstore" data-cat="pet"><span class="icon">CP</span><span><h3>CowPetStore</h3><p>韓日寵物好物網店：商品頁、價錢、落單說明，專人代購直送香港。</p><span class="ameta">v1 · 寵物</span></span></a><a class="app" href="/tools/cowpetadmin" data-cat="pet"><span class="icon">CA</span><span><h3>CowPetStore 後台</h3><p>上架、訂單、出貨管理：由收到貨相到發佈一條龍。</p><span class="ameta">v1 · 寵物</span></span></a><a class="app" href="/tools/cars" data-cat="content"><span class="icon">CF</span><span><h3>二手車搜尋 Car Finder</h3><p>輸入車型、年式、顏色、波箱，即時抓日本二手車放盤，附原車頁截圖同港元價。</p><span class="ameta">Beta · 內容</span></span></a><a class="app" href="/tools/travel" data-cat="content"><span class="icon">TR</span><span><h3>旅行指南</h3><p>首爾等地嘅景點、餐廳互動地圖指南，按地區分類，手機優先。</p><span class="ameta">v1 · 內容</span></span></a><a class="app" href="/tools/services" data-cat="sys"><span class="icon">SV</span><span><h3>服務管理台</h3><p>一頁睇全部本機服務狀態，開關、重啟，唔使逐個查。</p><span class="ameta">v1 · 系統工具</span></span></a><a class="app" href="/tools/followuptriage" data-cat="sys"><span class="icon">FU</span><span><h3>跟進清單整理</h3><p>長期跟進事項逐件標記：跟／唔使跟／已完成，清單唔會越積越多。</p><span class="ameta">v1 · 系統工具</span></span></a><a class="app" href="/tools/album" data-cat="sys"><span class="icon">AL</span><span><h3>相集拍攝</h3><p>活動相集工具：影相 → 自動上傳 → 格表 → 揀相，手機一頁搞掂。</p><span class="ameta">v1 · 系統工具</span></span></a>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.chip');
+  var apps = document.querySelectorAll('.app');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var f = b.dataset.filter;
+      apps.forEach(function(a){
+        a.hidden = !(f === 'all' || a.dataset.cat === f);
+      });
+    });
+  });
+})();
+</script>
+
+<footer class="wrap foot">
+  <span>© 2026 陳思朗 Sunny Chan</span>
+  <span>Hong Kong</span>
+</footer>
+</body>
+</html>
