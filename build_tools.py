@@ -180,7 +180,7 @@ CSS = r"""
 .chips{display:flex; flex-wrap:wrap; gap:var(--s2); margin:var(--s4) 0 var(--s5); padding:0; list-style:none}
 .chip{font:inherit; font-size:13px; padding:6px 14px; border:1px solid var(--line-strong); border-radius:999px; background:transparent; color:var(--tx-2); cursor:pointer}
 .chip:hover{color:var(--tx-1)}
-.chip[aria-pressed="true"]{background:var(--violet-600); border-color:var(--violet-600); color:#fff}
+.chip[aria-pressed="true"]{background:var(--pop); border-color:var(--pop); color:#052019; font-weight:600}
 .apps{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:var(--s3); margin-bottom:var(--s7)}
 .app{display:flex; gap:var(--s3); padding:var(--s4) var(--s3); border:1px solid var(--line); border-radius:var(--r); background:var(--surf-1); color:inherit; text-decoration:none; transition:border-color var(--t) var(--ease), background var(--t) var(--ease)}
 .app:hover{border-color:var(--line-strong); background:var(--surf-2)}
@@ -221,7 +221,7 @@ CSS = r"""
 .fsec{padding:var(--s4) 0; border-top:1px solid var(--line)}
 .fsec:first-of-type{border-top:0; padding-top:0}
 .fsec h3{margin:0; font-size:17px; font-weight:600; color:var(--tx-1)}
-.fnum{font-family:var(--mono); font-size:11px; color:var(--violet-400); margin-right:8px; letter-spacing:.08em}
+.fnum{font-family:var(--mono); font-size:11px; color:var(--pop); margin-right:8px; letter-spacing:.08em}
 .fdesc{margin:6px 0 0; color:var(--tx-2); max-width:62ch; font-size:14px}
 .ffulfil{margin:6px 0 0; color:var(--tx-3); font-size:13.5px; max-width:62ch}
 .ffulfil span{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--violet-300); border:1px solid var(--line-strong); border-radius:999px; padding:1px 8px; margin-right:8px}
@@ -268,7 +268,7 @@ HEAD = """<!doctype html>
       <a href="/ai">AI</a>
       <a href="{home}#dogs">點心 · 牛奶妹</a>
     </nav>
-    <a class="btn" href="{home}#contact">聯絡</a>
+    <a class="btn solid" href="{home}#contact">聯絡</a>
   </div>
 </header>
 """
