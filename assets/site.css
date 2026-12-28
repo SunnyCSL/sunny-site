@@ -146,6 +146,10 @@ body::after{right:0; transform:scaleX(-1)}
   filter:blur(6px);
 }
 .hero>*{position:relative; z-index:1}
+.hero{display:grid; grid-template-columns:minmax(0,1fr) clamp(180px,22vw,300px); gap:clamp(24px,4vw,56px); align-items:center}
+.hero-copy{min-width:0}
+.hero-photo{margin:0; border:1px solid var(--line-strong); border-radius:var(--r); overflow:hidden; box-shadow:var(--elev)}
+.hero-photo img{width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
 .hero h1{
   margin:var(--s5) 0 0; font-size:clamp(40px,8.2vw,86px); line-height:1.06;
   font-weight:600; letter-spacing:-.015em;
@@ -324,6 +328,8 @@ body::after{right:0; transform:scaleX(-1)}
 @media (max-width:860px){
   :root{--rule:10px; --bar:58px}
   .navlinks{display:none}
+  .hero{grid-template-columns:1fr; gap:var(--s5)}
+  .hero-photo{width:min(240px,60vw)}
   .job{grid-template-columns:1fr; gap:var(--s2)}
   .job-when{padding-top:0}
   .sec-sub{margin-left:0; width:100%}
