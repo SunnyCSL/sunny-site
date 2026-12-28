@@ -265,6 +265,7 @@ HEAD = """<!doctype html>
       <a href="{home}#work">工作</a>
       <a href="{home}#projects">項目</a>
       <a href="/tools">工具</a>
+      <a href="/ai">AI</a>
       <a href="{home}#dogs">點心 · 牛奶妹</a>
     </nav>
     <a class="btn" href="{home}#contact">聯絡</a>
@@ -432,7 +433,7 @@ def main():
     for a in APPS:
         build_detail(a, CATS)
     # sitemap
-    urls = ["https://sunnychanszelong.com/", "https://sunnychanszelong.com/tools"]
+    urls = ["https://sunnychanszelong.com/", "https://sunnychanszelong.com/tools", "https://sunnychanszelong.com/ai"]
     urls += [f'https://sunnychanszelong.com/tools/{a["slug"]}' for a in APPS]
     sm = ('<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

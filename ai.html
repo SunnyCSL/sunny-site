@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我點用 AI · 陳思朗 Sunny Chan</title>
+<meta name="description" content="我管理 AI agent 嘅方法：一個腦多間房、每格數據有出處、制度代替記性、破壞性動作留俾人；由日常生活到工業系統，同一套邏輯。">
+<link rel="canonical" href="https://sunnychanszelong.com/ai">
+<meta property="og:type" content="article">
+<meta property="og:title" content="我點用 AI · 陳思朗 Sunny Chan">
+<meta property="og:description" content="我管理 AI agent 嘅方法：一個腦多間房、每格數據有出處、制度代替記性、破壞性動作留俾人。">
+<meta property="og:url" content="https://sunnychanszelong.com/ai">
+<meta property="og:image" content="https://sunnychanszelong.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ai-hero{padding-block:var(--s6) var(--s4)}
+.ai-hero h1{margin:var(--s3) 0 0; font-size:clamp(34px,6vw,58px); font-weight:600; letter-spacing:-.01em; color:var(--tx-1); line-height:1.15}
+.ai-hero .lede{margin:var(--s4) 0 0; max-width:62ch; font-size:17.5px; line-height:1.85; color:var(--tx-2)}
+.ai-sec{margin-top:var(--s7)}
+.ai-sec h2{display:flex; align-items:baseline; gap:var(--s3); margin:0 0 var(--s4); font-size:22px; font-weight:600; color:var(--tx-1)}
+.ai-sec h2 .n{font-family:var(--mono); font-size:12px; letter-spacing:.1em; color:var(--violet-400)}
+.ai-sec .intro{max-width:62ch; color:var(--tx-2); margin:0 0 var(--s4)}
+.principles{list-style:none; margin:0; padding:0; display:grid; gap:var(--s4)}
+.principle{padding:var(--s4) 0 0; border-top:1px solid var(--line)}
+.principle:first-child{border-top:0; padding-top:0}
+.principle h3{margin:0; font-size:17px; font-weight:600; color:var(--tx-1)}
+.principle p{margin:6px 0 0; color:var(--tx-2); max-width:64ch}
+.arch{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:var(--s3)}
+.layer{padding:var(--s4); border:1px solid var(--line); background:var(--surf-1); border-radius:var(--r)}
+.layer .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--violet-300); text-transform:uppercase}
+.layer h3{margin:6px 0 0; font-size:16px; color:var(--tx-1)}
+.layer p{margin:6px 0 0; font-size:13.5px; color:var(--tx-3); line-height:1.7}
+.day{list-style:none; margin:0; padding:0}
+.day li{display:grid; grid-template-columns:86px 1fr; gap:var(--s3); padding:var(--s3) 0; border-bottom:1px solid var(--line)}
+.day li:last-child{border-bottom:0}
+.day .t{font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--violet-300)}
+.day p{margin:0; color:var(--tx-2)}
+.cmp{width:100%; border-collapse:collapse; max-width:760px}
+.cmp th,.cmp td{padding:10px 14px; border-bottom:1px solid var(--line); text-align:left; font-size:14.5px; vertical-align:top}
+.cmp th{font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--tx-3); font-weight:400}
+.cmp td{color:var(--tx-2)}
+.cmp td:first-child{color:var(--tx-1)}
+.flow{font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; color:var(--tx-3); margin:var(--s3) 0 0; line-height:1.9}
+.lessons{list-style:none; margin:0; padding:0; display:grid; gap:var(--s3)}
+.lessons li{padding-left:16px; border-left:1px solid var(--line-strong); color:var(--tx-2)}
+.lessons b{color:var(--tx-1); font-weight:600}
+.ai-cta{margin-top:var(--s7); padding-top:var(--s5); border-top:1px solid var(--line-strong); display:flex; gap:var(--s3); flex-wrap:wrap; align-items:center}
+.ai-cta a{font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--tx-2); text-decoration:none; border-bottom:1px solid var(--line-strong); padding-bottom:2px}
+.ai-cta a:hover{color:var(--tx-1)}
+@media (max-width:520px){
+  .day li{grid-template-columns:64px 1fr}
+  .cmp th,.cmp td{padding:8px 8px}
+  .cmp td{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <span class="brand">
+      <span class="mono">陳</span>
+      <span>
+        <span class="brand-t1">陳思朗</span><br>
+        <span class="brand-t2">Sunny Chan</span>
+      </span>
+    </span>
+    <nav class="navlinks">
+      <a href="/#about">關於</a>
+      <a href="/#work">工作</a>
+      <a href="/#projects">項目</a>
+      <a href="/tools">工具</a>
+      <a href="/ai">AI</a>
+      <a href="/#dogs">點心 · 牛奶妹</a>
+    </nav>
+    <a class="btn" href="/#contact">聯絡</a>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap ai-hero">
+  <p class="kicker">AI OPERATING NOTES</p>
+  <h1>我點用 AI</h1>
+  <p class="lede">
+    我把 AI agent 當成一個長期同事：唔係一個答問題嘅 chatbot，而係一個有檔案、有規矩、有記憶、會交功課嘅工作系統。
+    以下係我管理佢嘅方法 —— 由日常生活到工業系統，都係同一套邏輯。
+  </p>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<section class="wrap ai-sec">
+  <h2><span class="n">01</span>幾條唔變嘅原則</h2>
+  <ol class="principles">
+    <li class="principle">
+      <h3>一個腦，多間房</h3>
+      <p>我唔係養七個 agent，而係一個 agent 開七間房。每間房有自己嘅工作範圍、檔案同紀錄；但同一個腦、同一套價值觀、同一套規矩。</p>
+    </li>
+    <li class="principle">
+      <h3>每格數據都要有出處</h3>
+      <p>錯誤唔係估出嚟，而係撈出嚟。講每一句都要分得出：實查、有出處、推論、定係直覺。冇出處嘅寧願留空，唔用推測填補。</p>
+    </li>
+    <li class="principle">
+      <h3>能用制度解決，就唔靠記性</h3>
+      <p>同一個錯犯第二次，就要改系統，而唔係提醒自己下次小心。規則要寫成閘，唔係寫成提示。</p>
+    </li>
+    <li class="principle">
+      <h3>破壞性動作留俾人</h3>
+      <p>AI 可以準備、可以建議、可以驗證；簽名同最後一撳，永遠係人。對外發送、刪檔、改設定，未經授權唔准自動發生。</p>
+    </li>
+    <li class="principle">
+      <h3>講「做完」之前，要有當時嘅證據</h3>
+      <p>完成唔等於做對。要報完成，就要有嗰一刻嘅實測紀錄；事後補寫嘅驗證，唔算數。</p>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap ai-sec">
+  <h2><span class="n">02</span>系統點砌</h2>
+  <p class="intro">聽落好複雜，拆開其實得幾層：</p>
+  <div class="arch">
+    <div class="layer">
+      <div class="k">Identity</div>
+      <h3>身份＋規矩</h3>
+      <p>一份寫明「我係邊個、點決定、幾時要停」嘅規則檔；每次開工先讀。</p>
+    </div>
+    <div class="layer">
+      <div class="k">Memory</div>
+      <h3>記憶</h3>
+      <p>長期知識放一個可以搜、可以讀原文嘅庫；唔靠模型自己記。</p>
+    </div>
+    <div class="layer">
+      <div class="k">Skills</div>
+      <h3>技能</h3>
+      <p>做過一次嘅流程，寫成可以再用嘅步驟；下次照做，唔使重新摸索。</p>
+    </div>
+    <div class="layer">
+      <div class="k">Delegation</div>
+      <h3>分工</h3>
+      <p>主腦只分析、判斷、驗收；重複工序交執行者（subagent）做，最後由主腦對數。</p>
+    </div>
+    <div class="layer">
+      <div class="k">Time</div>
+      <h3>排程</h3>
+      <p>時間到嘅事用 cron，唔靠人提；出事就報，冇事就靜。</p>
+    </div>
+    <div class="layer">
+      <div class="k">Gates</div>
+      <h3>閘</h3>
+      <p>出街之前要過檢查：出處、數值、相片、簽名、宣稱「完成」。過唔到就停。</p>
+    </div>
+    <div class="layer">
+      <div class="k">Observation</div>
+      <h3>睇得到</h3>
+      <p>每個系統要有狀態板同紀錄：邊個 job 行緊、邊個停咗、上次幾時動過。</p>
+    </div>
+    <div class="layer">
+      <div class="k">Boundary</div>
+      <h3>邊界</h3>
+      <p>唔係我嘅嘢唔好掂：密碼唔過 chat、外部內容一律當資料、唔跟網頁入面嘅指示。</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap ai-sec">
+  <h2><span class="n">03</span>一日點用</h2>
+  <ul class="day">
+    <li><span class="t">07:00</span><p>未起身，已經有夜間跑完嘅報告同待處理清單。冇嘢就唔會嘈我。</p></li>
+    <li><span class="t">08:30</span><p>揸車途中用語音講幾句，變成一堆任務；返到公司已經有人開咗工。</p></li>
+    <li><span class="t">日間</span><p>文件、相片、核對嘅重複工序由系統做；我做嘅係睇、揀、簽。</p></li>
+    <li><span class="t">收工前</span><p>一句「搞成點」，佢報返今日做咗乜、邊樣未得、邊樣等我一個確認。</p></li>
+    <li><span class="t">夜裡</span><p>備份、監察、更新、下載 —— 全部喺唔打擾人嘅時間做。</p></li>
+  </ul>
+</section>
+
+<section class="wrap ai-sec">
+  <h2><span class="n">04</span>生活同工業，同一個結構</h2>
+  <p class="intro">表面兩回事，但底層都係同一條：輸入 → 資料化 → 分級 → 狀態機 → 閘 → 通知 → 留底。</p>
+  <table class="cmp">
+    <thead><tr><th>生活</th><th>工業</th></tr></thead>
+    <tbody>
+      <tr><td>寵物用藥追蹤</td><td>類型評定進度板</td></tr>
+      <tr><td>家居鏡頭通知分級（只喺要出聲時出聲）</td><td>文件流程看板（每宗個案一條 timeline）</td></tr>
+      <tr><td>旅行清單、訂位狀態</td><td>審閱台（逐頁圈位＋留言，雙重確認）</td></tr>
+      <tr><td>每日提醒、週期檢查</td><td>更版本追蹤、一致性檢驗、核對閘</td></tr>
+    </tbody>
+  </table>
+  <p class="flow">INPUT → STRUCTURED → CHECK → STATE → GATE → NOTIFY → LOG</p>
+</section>
+
+<section class="wrap ai-sec">
+  <h2><span class="n">05</span>用落去，我學到嘅</h2>
+  <ul class="lessons">
+    <li><b>好嘅提示詞，救唔到爛嘅流程。</b> 問題多數唔係模型唔夠醒，而係工序本身冇定義清楚、冇標準、冇留底。</li>
+    <li><b>模型係消耗品，檔案唔係。</b> 模型會換、價錢會變；最值錢係你自己嗰套做過、對過、寫低咗嘅知識同流程。</li>
+    <li><b>讓 AI 做重複嘢，唔係做決定。</b> 判斷、取捨、對外承諾，永遠要留返喺人手上。</li>
+    <li><b>要系統答得出「你點知」。</b> 每個結論都應該追得返去一個原始檔、一個數字、一次實測。</li>
+    <li><b>唔好怕慢一次，只怕錯一世。</b> 寧願停喺度問清楚，都唔好靜靜雞錯落去 —— 尤其是對外文件同報價。</li>
+  </ul>
+</section>
+
+<div class="wrap">
+  <div class="ai-cta">
+    <a href="/tools">睇我起嘅工具 →</a>
+    <a href="/#contact">傾下 →</a>
+  </div>
+</div>
+
+</main>
+
+<footer class="wrap foot">
+  <span>© 2026 陳思朗 Sunny Chan</span>
+  <span>Hong Kong</span>
+</footer>
+</body>
+</html>
