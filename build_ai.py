@@ -107,25 +107,27 @@ MEM = [
 
 
 CHANNELS = [
-    ("Instagram · 寵物健康", "@cowpetcare",
+    ("個人品牌", "personal", "Instagram · 寵物健康", "@cowpetcare",
      "寵物健康線。廣東話旁白、15–30 秒、一條片講一點。選題、寫稿、配音、剪片、封面、caption、發帖、回留言同 DM 都係 agent 做；每條要過語言閘同 QA 先出街。",
      "廣東話 · 每週 1–2 條"),
-    ("YouTube · 寵物健康", "CowPetCare",
+    ("個人品牌", "personal", "YouTube · 寵物健康", "CowPetCare",
      "同一個 IP 嘅英文長線：40–60 秒、英文旁白同 SEO，用嚟食搜尋流量。",
      "English · 每週 3 條"),
-    ("Instagram · 第二品牌", "@oddorbithq（Odd Orbit）",
+    ("個人品牌", "personal", "Instagram · 第二品牌", "@oddorbithq（Odd Orbit）",
      "第二個品牌嘅實驗線，試多代理流水線：題材 → 出片 → QA → 發佈。",
      "實驗中"),
-    ("Facebook Page · 品牌", "Team Dragon 添龍汽車",
-     "添龍汽車品牌 Page：出帖、圖、回覆，同品牌官網一套口徑。",
-     "品牌 Page"),
+    ("公司品牌", "company", "Facebook Page · 添龍香港有限公司", "Team Dragon 添龍汽車",
+     "公司品牌（添龍香港有限公司）嘅 Facebook Page，唔係我個人身份。agent 負責出帖、圖同回覆，口徑跟返公司官網。",
+     "公司 Page · 唔屬個人"),
 ]
 
 
 def chans_html():
     out = []
-    for cp, name, desc, meta in CHANNELS:
-        out.append(f'<div class="chan"><div class="cp">{esc(cp)}</div>'
+    for tag, cls, cp, name, desc, meta in CHANNELS:
+        out.append(f'<div class="chan {cls}"><div class="chead">'
+                   f'<span class="ctag {cls}">{esc(tag)}</span>'
+                   f'<span class="cp">{esc(cp)}</span></div>'
                    f'<h3>{esc(name)}</h3><p>{esc(desc)}</p>'
                    f'<div class="cmeta">{esc(meta)}</div></div>')
     return "\n".join(out)
@@ -181,7 +183,11 @@ CSS = """
 /* channels */
 .chans{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:var(--s3); max-width:900px}
 .chan{border:1px solid var(--line); background:var(--surf-1); border-radius:var(--r); padding:var(--s4)}
-.chan .cp{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--pop); text-transform:uppercase}
+.chead{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ctag{font-family:var(--mono); font-size:10px; letter-spacing:.08em; padding:2px 8px; border-radius:999px; border:1px solid var(--line-strong); color:var(--tx-2)}
+.ctag.company{background:var(--pop); border-color:var(--pop); color:#052019; font-weight:600}
+.chan.company{border-color:var(--pop-line)}
+.chan .cp{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--tx-3); text-transform:uppercase}
 .chan h3{margin:6px 0 0; font-size:17px; color:var(--tx-1)}
 .chan p{margin:8px 0 0; font-size:13.5px; color:var(--tx-3); line-height:1.7}
 .chan .cmeta{margin-top:var(--s3); padding-top:var(--s3); border-top:1px solid var(--line); font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--tx-3)}
@@ -310,7 +316,7 @@ HTML = f"""<!doctype html>
 
 <section class="wrap ai-sec">
   <h2><span class="n">04</span>交咗俾 agent 管嘅 channel</h2>
-  <p class="intro">以下幾個帳號，由選題到回留言都係 agent 做；我定方向、睇數、守紅線。</p>
+  <p class="intro">以下幾個帳號，由選題到回留言都係 agent 做；我定方向、睇數、守紅線。<br><b>標籤分清</b>：<i>個人品牌</i> 屬我自己；<i>公司品牌</i> 屬公司，唔代表我個人。</p>
   <div class="chans">
 {chans_html()}
   </div>

@@ -53,7 +53,11 @@
 /* channels */
 .chans{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:var(--s3); max-width:900px}
 .chan{border:1px solid var(--line); background:var(--surf-1); border-radius:var(--r); padding:var(--s4)}
-.chan .cp{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--pop); text-transform:uppercase}
+.chead{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ctag{font-family:var(--mono); font-size:10px; letter-spacing:.08em; padding:2px 8px; border-radius:999px; border:1px solid var(--line-strong); color:var(--tx-2)}
+.ctag.company{background:var(--pop); border-color:var(--pop); color:#052019; font-weight:600}
+.chan.company{border-color:var(--pop-line)}
+.chan .cp{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--tx-3); text-transform:uppercase}
 .chan h3{margin:6px 0 0; font-size:17px; color:var(--tx-1)}
 .chan p{margin:8px 0 0; font-size:13.5px; color:var(--tx-3); line-height:1.7}
 .chan .cmeta{margin-top:var(--s3); padding-top:var(--s3); border-top:1px solid var(--line); font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; color:var(--tx-3)}
@@ -201,12 +205,12 @@
 
 <section class="wrap ai-sec">
   <h2><span class="n">04</span>交咗俾 agent 管嘅 channel</h2>
-  <p class="intro">以下幾個帳號，由選題到回留言都係 agent 做；我定方向、睇數、守紅線。</p>
+  <p class="intro">以下幾個帳號，由選題到回留言都係 agent 做；我定方向、睇數、守紅線。<br><b>標籤分清</b>：<i>個人品牌</i> 屬我自己；<i>公司品牌</i> 屬公司，唔代表我個人。</p>
   <div class="chans">
-<div class="chan"><div class="cp">Instagram · 寵物健康</div><h3>@cowpetcare</h3><p>寵物健康線。廣東話旁白、15–30 秒、一條片講一點。選題、寫稿、配音、剪片、封面、caption、發帖、回留言同 DM 都係 agent 做；每條要過語言閘同 QA 先出街。</p><div class="cmeta">廣東話 · 每週 1–2 條</div></div>
-<div class="chan"><div class="cp">YouTube · 寵物健康</div><h3>CowPetCare</h3><p>同一個 IP 嘅英文長線：40–60 秒、英文旁白同 SEO，用嚟食搜尋流量。</p><div class="cmeta">English · 每週 3 條</div></div>
-<div class="chan"><div class="cp">Instagram · 第二品牌</div><h3>@oddorbithq（Odd Orbit）</h3><p>第二個品牌嘅實驗線，試多代理流水線：題材 → 出片 → QA → 發佈。</p><div class="cmeta">實驗中</div></div>
-<div class="chan"><div class="cp">Facebook Page · 品牌</div><h3>Team Dragon 添龍汽車</h3><p>添龍汽車品牌 Page：出帖、圖、回覆，同品牌官網一套口徑。</p><div class="cmeta">品牌 Page</div></div>
+<div class="chan personal"><div class="chead"><span class="ctag personal">個人品牌</span><span class="cp">Instagram · 寵物健康</span></div><h3>@cowpetcare</h3><p>寵物健康線。廣東話旁白、15–30 秒、一條片講一點。選題、寫稿、配音、剪片、封面、caption、發帖、回留言同 DM 都係 agent 做；每條要過語言閘同 QA 先出街。</p><div class="cmeta">廣東話 · 每週 1–2 條</div></div>
+<div class="chan personal"><div class="chead"><span class="ctag personal">個人品牌</span><span class="cp">YouTube · 寵物健康</span></div><h3>CowPetCare</h3><p>同一個 IP 嘅英文長線：40–60 秒、英文旁白同 SEO，用嚟食搜尋流量。</p><div class="cmeta">English · 每週 3 條</div></div>
+<div class="chan personal"><div class="chead"><span class="ctag personal">個人品牌</span><span class="cp">Instagram · 第二品牌</span></div><h3>@oddorbithq（Odd Orbit）</h3><p>第二個品牌嘅實驗線，試多代理流水線：題材 → 出片 → QA → 發佈。</p><div class="cmeta">實驗中</div></div>
+<div class="chan company"><div class="chead"><span class="ctag company">公司品牌</span><span class="cp">Facebook Page · 添龍香港有限公司</span></div><h3>Team Dragon 添龍汽車</h3><p>公司品牌（添龍香港有限公司）嘅 Facebook Page，唔係我個人身份。agent 負責出帖、圖同回覆，口徑跟返公司官網。</p><div class="cmeta">公司 Page · 唔屬個人</div></div>
   </div>
 </section>
 
