@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>陳思朗 Sunny Chan — 個人網站</title>
 <meta name="description" content="陳思朗（Sunny Chan）— 香港。車輛認證與法規合規、新能源車、流程自動化與 AI 系統。">
-<meta name="theme-color" content="#0C0916">
+<meta name="theme-color" content="#F7F5FC">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="陳思朗 Sunny Chan">
@@ -20,7 +20,7 @@
 <link rel="canonical" href="https://sunnychanszelong.com/">
 <link rel="me" href="https://www.linkedin.com/in/sunny-chan-996924195">
 <link rel="me" href="https://github.com/SunnyCSL">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/hybrid.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,270 +41,308 @@
 <body>
 
 <header class="topbar">
-  <div class="wrap bar">
-    <span class="brand">
-      <span class="mono">陳</span>
-      <span>
-        <span class="brand-t1">陳思朗</span><br>
-        <span class="brand-t2">Sunny Chan</span>
-      </span>
-    </span>
-    <nav class="navlinks">
-      <a href="#about">關於</a>
-      <a href="#work">工作</a>
-      <a href="#projects">項目</a>
-      <a href="/tools">工具</a>
-      <a href="/ai">AI</a>
-      <a href="#dogs">點心 · 牛奶妹</a>
+  <div class="wrap">
+    <a class="brand" href="#top">陳思朗 <small>Sunny Chan</small></a>
+    <nav class="navlinks" aria-label="副本 Instances">
+      <a href="#w1">01 要塞</a><a href="#w2">02 牛奶盒</a><a href="#w3">03 落更</a><a href="#w4">04 製作室</a><a href="#w5">05 霓虹</a>
     </nav>
-    <a class="btn solid" href="#contact">聯絡</a>
   </div>
 </header>
 
-<main>
+<div class="sheen" aria-hidden="true"></div>
+<div class="leak" aria-hidden="true"></div>
 
-<!-- ===================== HERO ===================== -->
-<section class="hero wrap">
-  <div class="hero-copy">
-  <p class="kicker">個人檔案 · 2026 <span class="en">Personal Profile</span></p>
-  <h1>陳思朗<span class="en">Sunny Chan</span></h1>
-  <p class="lede">
-    在香港做車輛認證與法規合規。把條文翻譯成可執行、可覆核的流程；
-    用自動化接手重複工序，把時間留給真正需要判斷的地方。
-  </p>
-  <dl class="meta">
-    <div><dt>Base</dt><dd>香港</dd></div>
-    <div><dt>Focus</dt><dd>車輛認證 · 法規合規</dd></div>
-    <div><dt>Build</dt><dd>流程自動化 · AI 系統</dd></div>
-    <div><dt>With</dt><dd>點心 · 牛奶妹</dd></div>
-  </dl>
+<nav class="rail" aria-label="副本節點 Instance nodes">
+  <a href="#w1" data-node="w1"><i></i><span>01 要塞</span></a>
+  <a href="#w2" data-node="w2"><i></i><span>02 牛奶盒</span></a>
+  <a href="#w3" data-node="w3"><i></i><span>03 落更</span></a>
+  <a href="#w4" data-node="w4"><i></i><span>04 製作室</span></a>
+  <a href="#w5" data-node="w5"><i></i><span>05 霓虹</span></a>
+</nav>
+
+<div class="actor" id="actor" aria-hidden="true"><span class="floorlight"></span><img id="actorImg" src="assets/role-visitor.png" alt=""></div>
+
+<div class="hud" id="hud" aria-live="polite">
+  <div class="who"><img id="hudAv" src="assets/head-visitor.png" alt=""><span id="hudName">訪客<small>Visitor</small></span></div>
+  <div class="bar" aria-hidden="true"><i id="hudBar"></i></div>
+  <span class="pct" id="hudPct">0%</span>
+  <span class="nodes" id="hudNodes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <button class="swap" type="button" id="swap">更換角色</button>
+</div>
+
+<main id="top">
+
+<!-- ============ 00 COVER ============ -->
+<section class="cover" aria-labelledby="h-name">
+  <div class="wrap">
+    <div>
+      <p class="kicker">個人檔案，五個副本。<small>Personal dossier in five instances. Hong Kong.</small></p>
+      <h1 id="h-name">陳思朗<small>Sunny Chan</small></h1>
+      <p class="lede">在香港做車輛類型評定同法規合規，用 AI 系統管理四條內容頻道；收工之後，係兩隻狗、一架 MINI 同一疊旅行指南。<br><span class="en-line">Type approval and regulatory compliance in Hong Kong by day; four content channels run on AI agents; two dogs, a MINI and a stack of travel guides after hours.</span></p>
+
+      <div class="roles" id="roles">
+        <h2>你想成為邊種角色？<span class="en-line">Choose your role. It sets your route through the five instances.</span></h2>
+        <div class="role-grid">
+          <button class="role" type="button" data-role="engineer" aria-pressed="false">
+            <img src="assets/role-engineer.png" width="512" height="512" alt="">
+            <b>工程師<small>Engineer</small></b>
+            <span>想知車輛類型評定、R100 電池安全同合規自動化係點做。</span>
+          </button>
+          <button class="role" type="button" data-role="creator" aria-pressed="false">
+            <img src="assets/role-creator.png" width="512" height="512" alt="">
+            <b>創作者<small>Creator</small></b>
+            <span>想睇粵語短片、英文 YouTube 同實驗品牌點樣用 agent 排程生產。</span>
+          </button>
+          <button class="role" type="button" data-role="explorer" aria-pressed="false">
+            <img src="assets/role-explorer.png" width="512" height="512" alt="">
+            <b>探險者<small>Explorer</small></b>
+            <span>想由點心、牛奶妹、MINI Aceman 同旅行指南行起。</span>
+          </button>
+          <button class="role" type="button" data-role="visitor" aria-pressed="false">
+            <img src="assets/role-visitor.png" width="512" height="512" alt="">
+            <b>訪客<small>Visitor</small></b>
+            <span>冇特定目標，照頁序由頭行到尾一次過。</span>
+          </button>
+        </div>
+        <div class="greet" id="greet">
+          <p id="greetTxt"></p>
+          <div class="route" id="greetRoute" aria-label="推薦路線 Recommended route"></div>
+        </div>
+      </div>
+    </div>
+    <figure class="frame">
+      <img src="assets/headshot.jpg" width="1000" height="1000" alt="陳思朗 Sunny Chan">
+      <figcaption><span>FIG. 00　陳思朗 Sunny Chan</span><span>1000 × 1000</span></figcaption>
+    </figure>
   </div>
-  <figure class="hero-photo">
-    <img src="assets/headshot.jpg" width="1000" height="1000" alt="陳思朗 Sunny Chan">
-  </figure>
 </section>
 
-<div class="wrap"><div class="rule"></div></div>
+<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
 
-<!-- ===================== 01 關於 ===================== -->
-<section id="about" class="wrap sec">
-  <div class="sec-head">
-    <span class="sec-num">01</span>
-    <h2 class="sec-title">關於</h2>
-    <span class="sec-sub">Profile</span>
-  </div>
-  <div class="sec-body">
-    <p>
-      現於香港一間工程公司擔任技術主管，負責車輛進口與認證線的技術內容。
-      日常工作是把歐洲廠方的技術文件、一致性證書與測試報告，對照本地法規要求，
-      整理成可遞交、可追溯的申請材料。
-    </p>
-    <p>
-      我的原則很簡單：<strong>每一格數據都要有書面出處。</strong>
-      沒出處的寧願留空，也不會用推測填補——因為認證文件出錯的代價，
-      遠高於多花幾小時核對。
-    </p>
-  </div>
-  <div class="cards">
-    <div class="card">
-      <div class="n">A / 01</div>
-      <h3>車輛認證與合規</h3>
-      <p>類型評定、電池與安全報告、一致性文件、進口合規。</p>
+<!-- ============ 01 THE FOUNDRY ============ -->
+<section class="sheet foundry" id="w1" data-w="1" data-lane="career" aria-labelledby="h-w1">
+  <div class="wrap">
+    <div class="side">
+      <p class="sheet-no"><b>SHEET 01 / 05</b><br>副本 INSTANCE</p>
+      <span class="tag">主要事業 Career</span>
     </div>
-    <div class="card">
-      <div class="n">A / 02</div>
-      <h3>流程工程</h3>
-      <p>把散亂的人手工序重整為可重複、可驗證、有紀錄的流程。</p>
-    </div>
-    <div class="card">
-      <div class="n">A / 03</div>
-      <h3>系統與自動化</h3>
-      <p>自建文件抽取、影像分類與報告生成系統，支撐日常運作。</p>
-    </div>
-  </div>
-</section>
-
-<div class="wrap"><div class="rule"></div></div>
-
-<!-- ===================== 02 工作 ===================== -->
-<section id="work" class="wrap sec">
-  <div class="sec-head">
-    <span class="sec-num">02</span>
-    <h2 class="sec-title">工作</h2>
-    <span class="sec-sub">Experience</span>
-  </div>
-
-  <div class="jobs">
-    <div class="job">
-      <div class="job-when">現職</div>
-      <div>
-        <h3>技術主管<span class="pill">現職</span></h3>
-        <div class="org">車輛認證與工程 · 香港</div>
-        <p>
-          主管車輛類型評定申請的技術內容，由廠方規格書、電池報告到本地官方申報表格，
-          並統籌電動車批次的資料流程——相片歸檔、規格核對、報告生成與遞交前逐項覆核。
-        </p>
-        <ul class="ticks">
-          <li>建立認證資料流程，把車款資料、相片與報告串成單一管道</li>
-          <li>設計表格自動填報工具，減少人手抄錄造成的錯誤</li>
-          <li>訂立「每項數據必須有書面出處」的核對紀律</li>
-        </ul>
+    <div class="body">
+      <div class="sh">
+        <h2 id="h-w1">認證要塞<span class="en-line">The Foundry. Where vehicles earn their paperwork.</span></h2>
+        <span class="stamp">已通關 Cleared</span>
       </div>
-    </div>
+      <p class="route-note">這條路線先讀這裡。<span class="en-line">This route starts here.</span></p>
+      <p class="lede">NextE Limited 嘅技術舵手：將歐洲廠方嘅規格書、測試報告同一致性證書，對照香港法規要求，逐格變成可遞交、可追溯嘅申請文件。<br><span class="en-line">Chief Technology Officer at NextE Limited, turning manufacturer specifications, test reports and certificates of conformity into submissions that hold up line by line.</span></p>
 
-    <div class="job">
-      <div class="job-when">項目</div>
-      <div>
-        <h3>進口與交付</h3>
-        <div class="org">平行進口 · 車輛登記</div>
-        <p>
-          參與平行進口車輛的合規工作：海關評稅、車輛登記、交付文件，
-          以及與維修中心的技術對接。
-        </p>
-      </div>
-    </div>
+      <dl class="spec">
+        <div><dt>職位 Position</dt><dd>Chief Technology Officer，2021 年起<small>NextE Limited, nxe.com.hk</small></dd></div>
+        <div><dt>範圍 Scope</dt><dd>車輛類型評定（TA）、UNECE R100 電池安全、WVTA 與 CoC 文件、合規自動化<small>Vehicle type approval, UNECE R100 battery safety, WVTA and CoC documentation, compliance automation</small></dd></div>
+        <div><dt>學歷 Education</dt><dd>University of Bath，MEng (Hons) Mechanical Engineering with Advanced Design and Innovation，2013 至 2017，二級一等榮譽<small>2:1</small></dd></div>
+      </dl>
 
-    <div class="job">
-      <div class="job-when">自主</div>
-      <div>
-        <h3>內容與品牌</h3>
-        <div class="org">寵物內容 · 跨境選物</div>
-        <p>
-          營運寵物健康教育內容，以自家兩隻狗為角色製作短片與圖文；
-          另負責一條跨境選物品牌線，由選品、內容到上架。
-        </p>
-      </div>
-    </div>
+      <div class="dim years"><span>2021 至 2026，任職第 5 年 · Year 5 in post</span></div>
 
-    <div class="job">
-      <div class="job-when">技術</div>
-      <div>
-        <h3>AI 系統（自建）</h3>
-        <div class="org">文件處理 · 影像分類 · 排程自動化</div>
-        <p>
-          自行設計與維護一套自動化系統，處理文件抽取、影像分類與排程工作，
-          支援上述幾條業務線的日常運作。
-        </p>
+      <div class="grid2 mt">
+        <div class="wp"><p class="k">WP-01</p><h3>類型評定 TA</h3><p>由廠方規格、測試報告到本地官方申報表，逐項對照法規要求，冇出處嘅一格寧願留空。</p><p class="en-line">Type approval, every cell traced to a source document.</p></div>
+        <div class="wp"><p class="k">WP-02</p><h3>UNECE R100 電池安全</h3><p>核對電池測試報告同車輛配置，確認文件覆蓋法規要求嘅每一項，先至簽名遞交。</p><p class="en-line">Battery safety documentation checked against the regulation before anything is signed.</p></div>
+        <div class="wp"><p class="k">WP-03</p><h3>WVTA 與 CoC 文件</h3><p>全歐類型批准同一致性證書嘅文件工作：對照廠方文件與本地要求，整理成可遞交嘅申請材料。</p><p class="en-line">WVTA and certificate-of-conformity paperwork, reconciled with local requirements.</p></div>
+        <div class="wp"><p class="k">WP-04</p><h3>合規自動化</h3><p>將重複嘅填報、核對同歸檔工序做成工具，等每一格數據都有書面出處，唔靠記性。</p><p class="en-line">Compliance automation: tools instead of memory for the repetitive checks.</p></div>
       </div>
+      <p class="enter">下一個副本：牛奶盒 The Milk Carton</p>
     </div>
   </div>
 </section>
 
-<div class="wrap"><div class="rule"></div></div>
+<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
 
-<!-- ===================== 03 項目 ===================== -->
-<section id="projects" class="wrap sec">
-  <div class="sec-head">
-    <span class="sec-num">03</span>
-    <h2 class="sec-title">項目</h2>
-    <span class="sec-sub">Selected Projects</span>
-  </div>
-  <div class="sec-body">
-    <p>以下為可公開的項目。</p>
-  </div>
-  <div class="projs">
-    <article class="proj">
-      <div class="k">WEB / MAP</div>
-      <h3>寵物友善指南</h3>
-      <p>香港寵物友善場所的互動地圖與指南，按地區分類，手機優先。</p>
-      <div class="tags">網站 · 資料庫 · 地圖</div>
-    </article>
-    <article class="proj">
-      <div class="k">CONTENT</div>
-      <h3>寵物健康教育頻道</h3>
-      <p>以自家狗狗為角色的寵物健康內容，短片為主，配合長文。</p>
-      <div class="tags">內容 · 影片 · 品牌</div>
-    </article>
-    <article class="proj">
-      <div class="k">COMMERCE</div>
-      <h3>跨境選物店</h3>
-      <p>自營選物與代購，由韓國及內地採購，自家包裝出貨。</p>
-      <div class="tags">電商 · 供應鏈</div>
-    </article>
-    <article class="proj">
-      <div class="k">TOOLING</div>
-      <h3>文件自動化工具</h3>
-      <p>把官方表格與報告的填報工序自動化，減少人手抄錄。</p>
-      <div class="tags">工具 · 自動化</div>
-    </article>
-    <article class="proj">
-      <div class="k">WEB / TRAVEL</div>
-      <h3>旅行指南站</h3>
-      <p>首爾等地的景點與餐廳互動地圖指南。</p>
-      <div class="tags">網站 · 旅遊</div>
-    </article>
-    <article class="proj">
-      <div class="k">AI / SYSTEM</div>
-      <h3>自動化系統</h3>
-      <p>文件處理、影像分類、排程與對外服務的整合系統。</p>
-      <div class="tags">AI · 系統</div>
-    </article>
+<!-- ============ 02 THE MILK CARTON ============ -->
+<section class="sheet w2" id="w2" data-w="2" data-lane="side" aria-labelledby="h-w2">
+  <div class="wrap">
+    <div class="side">
+      <p class="sheet-no"><b>SHEET 02 / 05</b><br>副本 INSTANCE</p>
+      <span class="tag">副業 Side Ventures</span>
+    </div>
+    <div class="body">
+      <div class="sh">
+        <h2 id="h-w2">牛奶盒<span class="en-line">The Milk Carton. Three ventures kept warm on the side.</span></h2>
+        <span class="stamp">已通關 Cleared</span>
+      </div>
+      <p class="route-note">這條路線先讀這裡。<span class="en-line">This route starts here.</span></p>
+      <p class="lede">正職以外嘅三盤生意：一間寵物用品選物店、一個電動車認證前置指引站，同一家由 2016 年做到而家嘅公司。佢哋唔係興趣，係要交貨嘅項目。<br><span class="en-line">Three ventures outside the day job: a curated pet-supplies shop, an EV type-approval guide, and a company co-founded in 2016. Hobbies these are not.</span></p>
+      <div class="dim years"><span>2016 至 2026，Reclaimination 第 10 年 · Year 10</span></div>
+
+      <div class="ventures">
+        <article class="carton">
+          <h3>CowPetStore</h3><p class="sub">寵物用品選物 Curated pet supplies</p>
+          <p>自營選物與代購，由韓國及內地採購，自家包裝出貨；揀貨準則同養點心、牛奶妹一樣：先睇成分，再睇價錢。</p>
+          <span class="since">經營中 · 日常運作由自建系統支援</span>
+        </article>
+        <article class="carton cool">
+          <h3>EV Ready HK</h3><p class="sub">電動車認證前置指引 EV readiness guide</p>
+          <p>evready.hk：俾車廠同入口商嘅免費前期指引同轉介，講清楚類型評定前要做邊幾步；詳細申請另行處理。</p>
+          <a class="more" href="https://evready.hk">evready.hk</a>
+        </article>
+        <article class="carton">
+          <h3>Reclaimination</h3><p class="sub">共同創辦人 Co-founder</p>
+          <p>2016 年 8 月成立至今。十年嘅合伙生意，同一個創辦人，冇停過。</p>
+          <span class="since">2016 年 8 月 至今 · Aug 2016 to present</span>
+        </article>
+      </div>
+      <p class="enter">下一個副本：落更 Off the Clock</p>
+    </div>
   </div>
 </section>
 
-<div class="wrap"><div class="rule"></div></div>
+<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
 
-<!-- ===================== 04 點心 · 牛奶妹 ===================== -->
-<section id="dogs" class="wrap sec">
-  <div class="sec-head">
-    <span class="sec-num">04</span>
-    <h2 class="sec-title">點心 · 牛奶妹</h2>
-    <span class="sec-sub">Companions</span>
-  </div>
-  <div class="sec-body">
-    <p>兩隻狗佔了我生活很大一部分，也是內容創作的起點。</p>
-  </div>
-  <div class="dogs">
-    <article class="dog">
-      <div class="dog-photo">
-        <span class="idx">01</span>
-        <img src="assets/dimsum.jpg" alt="點心" width="900" height="900" loading="lazy">
-        <span class="name">點心<small>Dim Sum</small></span>
+<!-- ============ 03 OFF THE CLOCK ============ -->
+<section class="sheet w3" id="w3" data-w="3" data-lane="life" aria-labelledby="h-w3">
+  <div class="wrap">
+    <div class="side">
+      <p class="sheet-no"><b>SHEET 03 / 05</b><br>副本 INSTANCE</p>
+      <span class="tag">興趣 Interests</span>
+    </div>
+    <div class="body">
+      <div class="sh">
+        <h2 id="h-w3">落更<span class="en-line">Off the Clock. Dogs, a MINI, and the next exit.</span></h2>
+        <span class="stamp">已通關 Cleared</span>
       </div>
-      <div class="dog-meta">
-        <div class="role">大姐 · 活潑</div>
-        <p>2021 年 3 月出世。最喜歡吃和出門，做任何事都衝第一。</p>
+      <p class="route-note">這條路線先讀這裡。<span class="en-line">This route starts here.</span></p>
+      <p class="lede">兩隻狗佔咗生活好大一部分，亦係所有寵物內容嘅起點；一架 MINI Aceman JCW Style 負責載佢哋四圍去，再去到邊都先搵「出口喺邊」。<br><span class="en-line">Two dogs started every pet story here; a MINI Aceman JCW Style gets them there, and a travel guide figures out which exit to take.</span></p>
+
+      <div class="dogs">
+        <article class="dog">
+          <img src="assets/dimsum.jpg" width="900" height="900" alt="點心 Dim Sum" loading="lazy">
+          <div><h3>點心<small>Dim Sum</small></h3><span class="r">大姐，2021 年 3 月出世</span><p>活潑，最鍾意食同出門，做任何事都衝第一。</p></div>
+        </article>
+        <article class="dog">
+          <img src="assets/milky.jpg" width="900" height="900" alt="牛奶妹 Milky" loading="lazy">
+          <div><h3>牛奶妹<small>Milky</small></h3><span class="r">細妹，街邊執返嚟</span><p>慢熱、觀察力強，最安靜；佢睇清楚先行。</p></div>
+        </article>
       </div>
-    </article>
-    <article class="dog">
-      <div class="dog-photo">
-        <span class="idx">02</span>
-        <img src="assets/milky.jpg" alt="牛奶妹" width="900" height="900" loading="lazy">
-        <span class="name">牛奶妹<small>Milky</small></span>
+
+      <div class="things">
+        <div class="thing"><p class="k">車 Car</p><h3>MINI Aceman JCW Style</h3><p>日常代步，亦係換呔、升級配件同相集拍攝嘅白老鼠。</p><p class="en-line">The daily driver and the test subject for tyres, parts and photo sets.</p></div>
+        <div class="thing"><p class="k">旅行 Travel</p><h3>旅行指南站</h3><p>自建嘅旅行指南網站：每個景點、餐廳都記低由出口行過去嘅路線，手機優先。</p><p class="en-line">A self-built travel guide that starts from the station exit, phone first.</p></div>
       </div>
-      <div class="dog-meta">
-        <div class="role">細妹 · 沉穩</div>
-        <p>執回來的小狗。慢熱、觀察力強，是家裡最安靜的一位。</p>
-      </div>
-    </article>
+      <p class="enter">下一個副本：製作室 The Studio</p>
+    </div>
   </div>
 </section>
 
-<div class="wrap"><div class="rule"></div></div>
+<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
 
-<!-- ===================== 05 聯絡 ===================== -->
-<section id="contact" class="wrap sec">
-  <div class="sec-head">
-    <span class="sec-num">05</span>
-    <h2 class="sec-title">聯絡</h2>
-    <span class="sec-sub">Contact</span>
+<!-- ============ 04 THE STUDIO ============ -->
+<section class="sheet w4" id="w4" data-w="4" data-lane="ip" aria-labelledby="h-w4">
+  <div class="wrap">
+    <div class="side">
+      <p class="sheet-no"><b>SHEET 04 / 05</b><br>副本 INSTANCE</p>
+      <span class="tag">個人 IP Personal Channels</span>
+    </div>
+    <div class="body">
+      <div class="sh">
+        <h2 id="h-w4">製作室<span class="en-line">The Studio. Two brands, four channels, one agent crew.</span></h2>
+        <span class="stamp">已通關 Cleared</span>
+      </div>
+      <p class="route-note">這條路線先讀這裡。<span class="en-line">This route starts here.</span></p>
+      <p class="lede">個人內容品牌分兩條線：CowPetCare 做寵物健康，粵語同英文各一條頻道；Odd Orbit 係實驗品牌。四條頻道嘅排程、出稿同覆核由 AI agent 管理，人只負責最後決定。<br><span class="en-line">Two personal brands: CowPetCare for pet health in Cantonese and English, and Odd Orbit as the experimental line. AI agents run the schedule; a human signs off.</span></p>
+
+      <div class="slates">
+        <article class="slate">
+          <div class="head"><span>Slate A</span><span>CowPetCare</span></div>
+          <div class="in">
+            <h3>CowPetCare</h3>
+            <p>以點心同牛奶妹做角色嘅寵物健康短片。IG 用粵話講日常，YouTube 用英文講原理。</p>
+            <div class="handles"><a href="https://www.instagram.com/cowpetcare/">IG @cowpetcare，粵語短片</a><a href="https://www.youtube.com/@CowPetCare">YouTube CowPetCare，英文</a></div>
+          </div>
+        </article>
+        <article class="slate">
+          <div class="head"><span>Slate B</span><span>Odd Orbit</span></div>
+          <div class="in">
+            <h3>Odd Orbit</h3>
+            <p>實驗品牌：冇固定題材，邊樣好玩試邊樣；資訊、meme 同 3D 片都出，係新形式嘅試驗場。</p>
+            <div class="handles"><a href="https://www.instagram.com/oddorbithq/">IG @oddorbithq</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="enter">下一個副本：霓虹都市 Neon City</p>
+    </div>
   </div>
-  <div class="contact">
-    <h2>合作、查詢或交流</h2>
-    <p>歡迎電郵聯絡或到 LinkedIn 交流。</p>
-    <a class="mail" href="mailto:sunnychanszelong@gmail.com">sunnychanszelong@gmail.com</a>
-    <br>
-    <a class="mail" href="https://www.linkedin.com/in/sunny-chan-996924195" rel="me">LinkedIn</a>
+</section>
+
+<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
+
+<!-- ============ 05 NEON CITY ============ -->
+<section class="sheet w5" id="w5" data-w="5" data-lane="city" aria-labelledby="h-w5">
+  <div class="wrap">
+    <div class="side">
+      <p class="sheet-no"><b>SHEET 05 / 05</b><br>副本 INSTANCE</p>
+      <span class="tag">AI 系統與工具 Systems</span>
+    </div>
+    <div class="body">
+      <div class="sh">
+        <h2 id="h-w5"><span class="aurora">霓虹都市</span><span class="en-line">Neon City. One brain, many rooms, every cell with a source.</span></h2>
+        <span class="stamp">已通關 Cleared</span>
+      </div>
+      <p class="route-note">這條路線先讀這裡。<span class="en-line">This route starts here.</span></p>
+      <p class="lede">自建嘅 AI agent 系統：六層架構、六個 loop，撐起上面四個副本嘅日常運作。設計原則得五句，但每一句都係踩過坑先寫落嘅。<br><span class="en-line">A self-built agent system, six layers and six loops, running the day-to-day of every instance above. Five principles, each earned the hard way.</span></p>
+
+      <div class="principles">
+        <div><b>一個腦多間房</b><small>One brain, many rooms</small></div>
+        <div><b>每格數據都要有出處</b><small>Every cell has a source</small></div>
+        <div><b>制度代替記性</b><small>Systems over memory</small></div>
+        <div><b>破壞性動作留俾人</b><small>Destructive steps stay human</small></div>
+        <div><b>完成唔等於做對</b><small>Done is not the same as correct</small></div>
+      </div>
+
+      <div class="dim years wrap"><span>4 條頻道由 agent 管理 · IG @cowpetcare，YouTube CowPetCare，IG @oddorbithq，FB Team Dragon</span></div>
+
+      <h3 class="tools-h">工具目錄 Tools</h3>
+      <p class="tools-p">15 個公開 demo，認證、寵物、旅行同系統管理都有；首八個如下。<span class="en-line">Fifteen public demos; eight shown here, the full index on the tools page.</span></p>
+      <div class="tools">
+        <a href="/tools"><b>EV Dashboard</b><small>認證 / 車輛資料板</small></a>
+        <a href="/tools"><b>TA001 審閱台</b><small>認證 / 逐項覆核</small></a>
+        <a href="/tools"><b>類型評定進度板</b><small>認證 / 進度</small></a>
+        <a href="/tools"><b>RM 文件檢驗</b><small>認證 / 文件</small></a>
+        <a href="/tools"><b>寵物管家</b><small>寵物 / 日常管理</small></a>
+        <a href="/tools"><b>CowPetStore</b><small>寵物 / 選物店</small></a>
+        <a href="/tools"><b>旅行指南</b><small>旅行 / 景點路線</small></a>
+        <a href="/tools"><b>Car Finder</b><small>車 / 搵車</small></a>
+        <a href="/tools" class="all"><b>全部 15 個工具</b><small>開啟工具目錄 Open the index</small></a>
+      </div>
+      <a class="btn primary" href="/tools">進入工具目錄 Enter the tools index</a>
+      <a class="btn" href="/ai">AI 操作筆記 AI notes</a>
+      <p class="enter">最後一頁：封底 Colophon</p>
+    </div>
+  </div>
+</section>
+
+<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
+
+<!-- ============ 06 COLOPHON ============ -->
+<section class="sheet colophon" id="contact" aria-labelledby="h-end">
+  <div class="wrap">
+    <div class="side">
+      <p class="sheet-no"><b>SHEET 06 / 06</b><br>封底 COLOPHON</p>
+      <span class="tag">聯絡 Contact</span>
+    </div>
+    <div class="body">
+      <h2 class="big" id="h-end">五個副本行完。想傾認證、AI 系統定寵物內容，直接 email。</h2>
+      <p class="en-line">Five instances cleared. For type approval, agent systems or pet content, email is fastest.</p>
+      <div class="contact">
+        <a class="btn primary" href="mailto:sunnychanszelong@gmail.com">sunnychanszelong@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/sunny-chan-996924195" rel="me">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/SunnyCSL" rel="me">GitHub SunnyCSL</a>
+        <a class="btn ghost" href="https://nxe.com.hk">NextE Limited</a>
+      </div>
+      <address>陳思朗 Sunny Chan（Chan Sze Long）· Hong Kong · 本頁為設計樣板，未上線</address>
+    </div>
   </div>
 </section>
 
 </main>
+<footer class="wrap"><span>© 2026 陳思朗 Sunny Chan</span></footer>
 
-<footer class="wrap foot">
-  <span>© <span id="yr">2026</span> 陳思朗 Sunny Chan</span>
-  <span>Hong Kong</span>
-</footer>
-
-<script src="/assets/site.js" defer></script>
+<script src="assets/hybrid.js"></script>
 </body>
 </html>

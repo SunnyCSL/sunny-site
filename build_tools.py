@@ -289,40 +289,73 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+# Hybrid tools ledger（2026-12-29 新 dossier 目錄表設計；同 hybrid/tools.html 一致）
+LEDGER = [
+    ("evdash", "EV Dashboard", "電動車資料板", "認證", "電動車批次資料板：每部車嘅文件狀態一屏睇晒。"),
+    ("tareview", "TA001 審閱台", "TA001 Review Desk", "認證", "類型評定申請表逐項審閱同覆核。"),
+    ("taboard", "類型評定進度板", "Type Approval Board", "認證", "每個申請個案去到邊一步，邊個等緊邊個。"),
+    ("rm", "RM 文件檢驗", "RM Document Check", "認證", "製造商註冊申請嘅文件齊唔齊、對唔對。"),
+    ("ta001tool", "TA001 雙欄核對工具", "TA001 Two-column Check", "認證", "原文同譯文並排，逐格核對申請表內容。"),
+    ("dn", "汽車交付單生成器", "Delivery Note Generator", "交付", "入車輛資料即出交付文件，唔使人手抄。"),
+    ("album", "相集拍攝", "Album Capture Site", "交付", "逐車拍相、改名、格表同示範相嘅拍攝站。"),
+    ("petmed", "寵物管家", "Pet Manager", "寵物", "點心同牛奶妹嘅日常：用藥、體重同紀錄。"),
+    ("cowpetstore", "CowPetStore", "CowPetStore shopfront", "寵物", "寵物用品選物店店面。"),
+    ("cowpetadmin", "CowPetStore 後台", "CowPetStore admin", "寵物", "出卡、上架同訂單嘅採購後台。"),
+    ("study", "考試溫書", "Exam Study", "個人", "溫書進度同 Flashcard。"),
+    ("cars", "Car Finder", "Car Finder", "個人", "二手車盤搜尋同排價。"),
+    ("travel", "旅行指南", "Travel Guide", "個人", "各城市景點餐廳，由出口行起嘅路線。"),
+    ("services", "服務管理台", "Service Console", "系統", "自建服務嘅狀態同重啟入口。"),
+    ("followuptriage", "跟進清單整理", "Follow-up Triage", "系統", "等緊廠方、署方定自己回覆嘅事項，逐項分級。"),
+]
+
+TOOLS_HEAD = """<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>工具目錄 Tools Index：陳思朗 Sunny Chan</title>
+<meta name="description" content="15 個自建工具嘅公開 demo 目錄：認證、寵物、旅行同系統管理。">
+<meta name="theme-color" content="#F7F5FC">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="工具目錄 Tools Index：陳思朗 Sunny Chan">
+<meta property="og:description" content="15 個自建工具嘅公開 demo 目錄：認證、寵物、旅行同系統管理。">
+<meta property="og:url" content="https://sunnychanszelong.com/tools">
+<meta property="og:image" content="https://sunnychanszelong.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sunnychanszelong.com/tools">
+<link rel="stylesheet" href="/assets/hybrid.css">
+</head>"""
+
+
 def build_index():
-    cards = []
-    for a in APPS:
-        cards.append(
-            f'<a class="app" href="/tools/{a["slug"]}" data-cat="{a["cat"]}">'
-            f'<span class="icon">{esc(a["mark"])}</span>'
-            f'<span><h3>{esc(a["name"])}</h3><p>{esc(a["tag"])}</p>'
-            f'<span class="ameta">{esc(a["ver"])} · {dict(CATS)[a["cat"]]}</span></span></a>'
-        )
-    chips = "".join(
-        f'<li><button class="chip" type="button" data-filter="{c}" aria-pressed="{"true" if c == "all" else "false"}">{esc(n)}</button></li>'
-        for c, n in CATS
+    rows = "".join(
+        f'<a class="row" href="/tools/{slug}"><span class="n">{i:02d}</span>'
+        f'<b>{esc(big)}<small>{esc(small)}</small></b>'
+        f'<span class="cat">{esc(cat)}</span><p>{esc(purpose)}</p></a>\n    '
+        for i, (slug, big, small, cat, purpose) in enumerate(LEDGER, 1)
     )
-    body = f"""
-<main>
-<section class="wrap t-hero">
-  <p class="kicker">TOOLS · 工具</p>
-  <h1>我起嘅工具</h1>
-  <p class="lede">我自己寫、日常真係用緊嘅工具。每一樣都有示範版本 —— 示範入面全部係假資料，唔含任何客戶、品牌或個人資料。</p>
-  <p class="t-stat">{len(APPS)} 個工具 · {len(CATS) - 1} 個類別</p>
-  <ul class="chips" id="chips">{chips}</ul>
-  <div class="apps" id="apps">
-    {"".join(cards)}
+    body = f"""<body class="tools-page">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/#w5">← 返目錄 Back to dossier</a>
+    <span class="right">SHEET 05 / 05　Tools index</span>
   </div>
-</section>
+</header>
+<main class="wrap">
+  <section class="tools-hero" aria-labelledby="h-tools">
+    <p class="sheet-no"><b>SHEET 05 / 05</b>　霓虹都市 Neon City　工具目錄</p>
+    <h1 id="h-tools">工具目錄<span>Tools Index</span><small>Fifteen self-built demos, open to the public.</small></h1>
+    <p class="lede">呢啲唔係 side project 清單，係每日真係用緊嘅工具：認證文件、寵物日常、旅行路線同系統管理，全部自己寫、自己維護。<br><span class="en-line">Not a showcase list; these run daily. Certification paperwork, pet routines, travel routes and service management, all built and maintained in-house.</span></p>
+    <div class="count"><span><b>{len(LEDGER)}</b> 個工具 tools</span><span><b>5</b> 個類別 categories</span><span>全部公開 demo · all public demos</span></div>
+  </section>
+  <section class="ledger" aria-label="工具清單 Tool list">
+    <div class="head"><span>No.</span><span>工具 Tool</span><span>類別 Category</span><span>用途 Purpose</span></div>
+    {rows}</section>
 </main>
-<script src="/assets/tools.js" defer></script>
+</body>
+</html>
 """
-    title = "工具 · 陳思朗 Sunny Chan"
-    desc = "陳思朗自建嘅工具：EV 認證、寵物、內容、系統工具，逐個有示範。"
-    head = HEAD.format(title=esc(title), desc=esc(desc), canonical="https://sunnychanszelong.com/tools",
-                       css="/assets/site.css", home="/", extra_css=CSSLINK)
     with open(os.path.join(ROOT, "tools.html"), "w", encoding="utf-8") as f:
-        f.write(head + body + FOOT)
+        f.write('<!DOCTYPE html>\n<html lang="zh-Hant-HK">\n' + TOOLS_HEAD + "\n" + body)
 
 
 def build_detail(a, cats):
