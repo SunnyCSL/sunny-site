@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>陳思朗 Sunny Chan — 個人網站</title>
-<meta name="description" content="陳思朗（Sunny Chan）— 香港。車輛認證與法規合規、新能源車、流程自動化與 AI 系統。">
+<title>陳思朗 Sunny Chan：個人檔案 Dossier</title>
+<meta name="description" content="陳思朗（Sunny Chan）個人檔案：NextE Limited CTO，車輛類型評定與法規合規；副業、個人頻道、三隻狗、MINI Aceman 同自建 AI 系統。">
 <meta name="theme-color" content="#F7F5FC">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="陳思朗 Sunny Chan">
-<meta property="og:description" content="香港。車輛認證與法規合規、新能源車、流程自動化與 AI 系統。">
+<meta property="og:title" content="陳思朗 Sunny Chan：個人檔案 Dossier">
+<meta property="og:description" content="陳思朗（Sunny Chan）個人檔案：NextE Limited CTO，車輛類型評定與法規合規；副業、個人頻道、三隻狗、MINI Aceman 同自建 AI 系統。">
 <meta property="og:locale" content="zh_HK">
 <meta property="og:url" content="https://sunnychanszelong.com/">
 <meta property="og:image" content="https://sunnychanszelong.com/assets/og.png">
@@ -20,7 +20,7 @@
 <link rel="canonical" href="https://sunnychanszelong.com/">
 <link rel="me" href="https://www.linkedin.com/in/sunny-chan-996924195">
 <link rel="me" href="https://github.com/SunnyCSL">
-<link rel="stylesheet" href="assets/hybrid.css">
+<link rel="stylesheet" href="assets/v3.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,6 +37,7 @@
   }
 }
 </script>
+<script src="assets/v3.js" defer></script>
 </head>
 <body>
 
@@ -60,15 +61,6 @@
   <a href="#w5" data-node="w5"><i></i><span>05 霓虹</span></a>
 </nav>
 
-<div class="actor" id="actor" aria-hidden="true"><span class="floorlight"></span><img id="actorImg" src="assets/role-visitor.png" alt=""></div>
-
-<div class="hud" id="hud" aria-live="polite">
-  <div class="who"><img id="hudAv" src="assets/head-visitor.png" alt=""><span id="hudName">訪客<small>Visitor</small></span></div>
-  <div class="bar" aria-hidden="true"><i id="hudBar"></i></div>
-  <span class="pct" id="hudPct">0%</span>
-  <span class="nodes" id="hudNodes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-  <button class="swap" type="button" id="swap">更換角色</button>
-</div>
 
 <main id="top">
 
@@ -78,49 +70,40 @@
     <div>
       <p class="kicker">個人檔案，五個副本。<small>Personal dossier in five instances. Hong Kong.</small></p>
       <h1 id="h-name">陳思朗<small>Sunny Chan</small></h1>
-      <p class="lede">在香港做車輛類型評定同法規合規，用 AI 系統管理四條內容頻道；收工之後，係兩隻狗、一架 MINI 同一疊旅行指南。<br><span class="en-line">Type approval and regulatory compliance in Hong Kong by day; four content channels run on AI agents; two dogs, a MINI and a stack of travel guides after hours.</span></p>
+      <p class="lede">在香港做車輛類型評定同法規合規，用 AI 系統管理四條內容頻道；收工之後，係三隻狗、一架 MINI 同一疊旅行指南。<br><span class="en-line">Type approval and regulatory compliance in Hong Kong by day; four content channels run on AI agents; three dogs, a MINI and a stack of travel guides after hours.</span></p>
 
-      <div class="roles" id="roles">
-        <h2>你想成為邊種角色？<span class="en-line">Choose your role. It sets your route through the five instances.</span></h2>
-        <div class="role-grid">
-          <button class="role" type="button" data-role="engineer" aria-pressed="false">
-            <img src="assets/role-engineer.png" width="512" height="512" alt="">
-            <b>工程師<small>Engineer</small></b>
-            <span>想知車輛類型評定、R100 電池安全同合規自動化係點做。</span>
-          </button>
-          <button class="role" type="button" data-role="creator" aria-pressed="false">
-            <img src="assets/role-creator.png" width="512" height="512" alt="">
-            <b>創作者<small>Creator</small></b>
-            <span>想睇粵語短片、英文 YouTube 同實驗品牌點樣用 agent 排程生產。</span>
-          </button>
-          <button class="role" type="button" data-role="explorer" aria-pressed="false">
-            <img src="assets/role-explorer.png" width="512" height="512" alt="">
-            <b>探險者<small>Explorer</small></b>
-            <span>想由點心、牛奶妹、MINI Aceman 同旅行指南行起。</span>
-          </button>
-          <button class="role" type="button" data-role="visitor" aria-pressed="false">
-            <img src="assets/role-visitor.png" width="512" height="512" alt="">
-            <b>訪客<small>Visitor</small></b>
-            <span>冇特定目標，照頁序由頭行到尾一次過。</span>
-          </button>
-        </div>
-        <div class="greet" id="greet">
-          <p id="greetTxt"></p>
-          <div class="route" id="greetRoute" aria-label="推薦路線 Recommended route"></div>
-        </div>
-      </div>
+      <nav class="index" aria-label="五個副本 Five instances">
+        <p class="index-h">五個副本<small>Five instances, one dossier</small></p>
+        <ol>
+          <li><a href="#w1"><b>01</b><span>認證要塞<small>The Foundry</small></span><em>主要事業 Career</em></a></li>
+          <li><a href="#w2"><b>02</b><span>牛奶盒<small>The Milk Carton</small></span><em>副業 Side Ventures</em></a></li>
+          <li><a href="#w3"><b>03</b><span>落更<small>After Hours</small></span><em>興趣 Interests</em></a></li>
+          <li><a href="#w4"><b>04</b><span>製作室<small>The Studio</small></span><em>個人 IP Personal Channels</em></a></li>
+          <li><a href="#w5"><b>05</b><span>霓虹都市<small>Neon City</small></span><em>AI 系統與工具 Systems</em></a></li>
+        </ol>
+      </nav>
     </div>
     <figure class="frame">
+      <svg class="dims" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="dl" d="M4 0 V100" pathLength="100"/><path class="dl" d="M0 4 H100" pathLength="100"/>
+        <path class="dl" d="M96 0 V100" pathLength="100"/><path class="dl" d="M0 96 H100" pathLength="100"/>
+      </svg>
       <img src="assets/headshot.jpg" width="1000" height="1000" alt="陳思朗 Sunny Chan">
       <figcaption><span>FIG. 00　陳思朗 Sunny Chan</span><span>1000 × 1000</span></figcaption>
     </figure>
   </div>
 </section>
 
-<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
+<!-- ============ PORTAL 01 ============ -->
+<a class="portal p01" href="#w1" data-from="cover">
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/><circle class="d" cx="60" cy="60" r="42" pathLength="100"/></svg>
+  <span class="pl"><small>進入第一個副本 ENTER INSTANCE</small><b>01 認證要塞 <i>The Foundry</i></b></span>
+  <span class="arw" aria-hidden="true">→</span>
+</a>
 
 <!-- ============ 01 THE FOUNDRY ============ -->
-<section class="sheet foundry" id="w1" data-w="1" data-lane="career" aria-labelledby="h-w1">
+<section class="sheet foundry" id="w1" data-w="1" aria-labelledby="h-w1">
+  <div class="bg" aria-hidden="true"><svg viewBox="0 0 600 300"><path class="car" d="M40 210 h40 l30-60 h150 l40 30 h120 l40 30 h40 M80 210 a30 30 0 0 0 60 0 M400 210 a30 30 0 0 0 60 0 M110 150 h150 M330 180 h60"/></svg></div>
   <div class="wrap">
     <div class="side">
       <p class="sheet-no"><b>SHEET 01 / 05</b><br>副本 INSTANCE</p>
@@ -129,12 +112,16 @@
     <div class="body">
       <div class="sh">
         <h2 id="h-w1">認證要塞<span class="en-line">The Foundry. Where vehicles earn their paperwork.</span></h2>
-        <span class="stamp">已通關 Cleared</span>
       </div>
-      <p class="route-note">這條路線先讀這裡。<span class="en-line">This route starts here.</span></p>
       <p class="lede">NextE Limited 嘅技術舵手：將歐洲廠方嘅規格書、測試報告同一致性證書，對照香港法規要求，逐格變成可遞交、可追溯嘅申請文件。<br><span class="en-line">Chief Technology Officer at NextE Limited, turning manufacturer specifications, test reports and certificates of conformity into submissions that hold up line by line.</span></p>
 
-      <dl class="spec">
+      <div class="nums rv">
+        <div><b class="num" data-n="5">0</b><span>年任職<br><small>Years in post, 2021–2026</small></span></div>
+        <div><b class="num" data-n="4">0</b><span>個工作包<br><small>Work packages below</small></span></div>
+        <div><b>2017</b><span>MEng 畢業<br><small>University of Bath</small></span></div>
+      </div>
+
+      <dl class="spec rv">
         <div><dt>職位 Position</dt><dd>Chief Technology Officer，2021 年起<small>NextE Limited, nxe.com.hk</small></dd></div>
         <div><dt>範圍 Scope</dt><dd>車輛類型評定（TA）、UNECE R100 電池安全、WVTA 與 CoC 文件、合規自動化<small>Vehicle type approval, UNECE R100 battery safety, WVTA and CoC documentation, compliance automation</small></dd></div>
         <div><dt>學歷 Education</dt><dd>University of Bath，MEng (Hons) Mechanical Engineering with Advanced Design and Innovation，2013 至 2017，二級一等榮譽<small>2:1</small></dd></div>
@@ -142,21 +129,36 @@
 
       <div class="dim years"><span>2021 至 2026，任職第 5 年 · Year 5 in post</span></div>
 
+      <svg class="flow rv" viewBox="0 0 760 150" role="img" aria-label="工作包流程：規格書、測試報告、CoC → 對照法規 → 逐格填報 → 核對簽署">
+        <g class="fn"><rect x="2" y="40" width="160" height="70" rx="4"/><text x="82" y="66">廠方文件</text><text class="s" x="82" y="88">Specs · Test reports · CoC</text></g>
+        <g class="fn"><rect x="200" y="40" width="160" height="70" rx="4"/><text x="280" y="66">對照法規</text><text class="s" x="280" y="88">HK requirements · R100</text></g>
+        <g class="fn"><rect x="398" y="40" width="160" height="70" rx="4"/><text x="478" y="66">逐格填報</text><text class="s" x="478" y="88">Every cell has a source</text></g>
+        <g class="fn"><rect x="596" y="40" width="160" height="70" rx="4"/><text x="676" y="66">核對簽署</text><text class="s" x="676" y="88">Check, then submit</text></g>
+        <path class="fa" d="M162 75 h38 M360 75 h38 M558 75 h38" pathLength="100"/>
+        <path class="fa" d="M170 70 l-8 5 8 5 M368 70 l-8 5 8 5 M566 70 l-8 5 8 5" pathLength="100"/>
+        <text class="dimt" x="2" y="24">WP-01 → WP-04　流程圖 Process diagram</text>
+      </svg>
+
       <div class="grid2 mt">
-        <div class="wp"><p class="k">WP-01</p><h3>類型評定 TA</h3><p>由廠方規格、測試報告到本地官方申報表，逐項對照法規要求，冇出處嘅一格寧願留空。</p><p class="en-line">Type approval, every cell traced to a source document.</p></div>
-        <div class="wp"><p class="k">WP-02</p><h3>UNECE R100 電池安全</h3><p>核對電池測試報告同車輛配置，確認文件覆蓋法規要求嘅每一項，先至簽名遞交。</p><p class="en-line">Battery safety documentation checked against the regulation before anything is signed.</p></div>
-        <div class="wp"><p class="k">WP-03</p><h3>WVTA 與 CoC 文件</h3><p>全歐類型批准同一致性證書嘅文件工作：對照廠方文件與本地要求，整理成可遞交嘅申請材料。</p><p class="en-line">WVTA and certificate-of-conformity paperwork, reconciled with local requirements.</p></div>
-        <div class="wp"><p class="k">WP-04</p><h3>合規自動化</h3><p>將重複嘅填報、核對同歸檔工序做成工具，等每一格數據都有書面出處，唔靠記性。</p><p class="en-line">Compliance automation: tools instead of memory for the repetitive checks.</p></div>
+        <div class="wp rv"><p class="k">WP-01</p><h3>類型評定 TA</h3><p>由廠方規格、測試報告到本地官方申報表，逐項對照法規要求，冇出處嘅一格寧願留空。</p><p class="en-line">Type approval, every cell traced to a source document.</p></div>
+        <div class="wp rv"><p class="k">WP-02</p><h3>UNECE R100 電池安全</h3><p>核對電池測試報告同車輛配置，確認文件覆蓋法規要求嘅每一項，先至簽名遞交。</p><p class="en-line">Battery safety documentation checked against the regulation before anything is signed.</p></div>
+        <div class="wp rv"><p class="k">WP-03</p><h3>WVTA 與 CoC 文件</h3><p>全歐類型批准同一致性證書嘅文件工作：對照廠方文件與本地要求，整理成可遞交嘅申請材料。</p><p class="en-line">WVTA and certificate-of-conformity paperwork, reconciled with local requirements.</p></div>
+        <div class="wp rv"><p class="k">WP-04</p><h3>合規自動化</h3><p>將重複嘅填報、核對同歸檔工序做成工具，等每一格數據都有書面出處，唔靠記性。</p><p class="en-line">Compliance automation: tools instead of memory for the repetitive checks.</p></div>
       </div>
-      <p class="enter">下一個副本：牛奶盒 The Milk Carton</p>
     </div>
   </div>
 </section>
 
-<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
+<!-- ============ PORTAL 02 ============ -->
+<a class="portal p12" href="#w2" data-from="w1">
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/><circle class="d" cx="60" cy="60" r="42" pathLength="100"/></svg>
+  <span class="pl"><small>下一站 NEXT INSTANCE</small><b>02 牛奶盒 <i>The Milk Carton</i></b></span>
+  <span class="arw" aria-hidden="true">→</span>
+</a>
 
 <!-- ============ 02 THE MILK CARTON ============ -->
-<section class="sheet w2" id="w2" data-w="2" data-lane="side" aria-labelledby="h-w2">
+<section class="sheet w2" id="w2" data-w="2" aria-labelledby="h-w2">
+  <div class="bg gingham" aria-hidden="true"></div>
   <div class="wrap">
     <div class="side">
       <p class="sheet-no"><b>SHEET 02 / 05</b><br>副本 INSTANCE</p>
@@ -165,38 +167,66 @@
     <div class="body">
       <div class="sh">
         <h2 id="h-w2">牛奶盒<span class="en-line">The Milk Carton. Three ventures kept warm on the side.</span></h2>
-        <span class="stamp">已通關 Cleared</span>
       </div>
-      <p class="route-note">這條路線先讀這裡。<span class="en-line">This route starts here.</span></p>
       <p class="lede">正職以外嘅三盤生意：一間寵物用品選物店、一個電動車認證前置指引站，同一家由 2016 年做到而家嘅公司。佢哋唔係興趣，係要交貨嘅項目。<br><span class="en-line">Three ventures outside the day job: a curated pet-supplies shop, an EV type-approval guide, and a company co-founded in 2016. Hobbies these are not.</span></p>
       <div class="dim years"><span>2016 至 2026，Reclaimination 第 10 年 · Year 10</span></div>
 
+      <div class="nums rv">
+        <div><b class="num" data-n="3">0</b><span>盤生意<br><small>Ventures</small></span></div>
+        <div><b class="num" data-n="10">0</b><span>年合伙生意<br><small>Reclaimination, since Aug 2016</small></span></div>
+        <div><b>2016</b><span>成立年份<br><small>Co-founded</small></span></div>
+      </div>
+
       <div class="ventures">
-        <article class="carton">
+        <article class="carton rv">
+          <span class="sticker">經營中<br><small>OPEN</small></span>
           <h3>CowPetStore</h3><p class="sub">寵物用品選物 Curated pet supplies</p>
           <p>自營選物與代購，由韓國及內地採購，自家包裝出貨；揀貨準則同養點心、牛奶妹一樣：先睇成分，再睇價錢。</p>
+          <div class="polas">
+            <figure class="pola"><img src="assets/dimsum.jpg" width="900" height="900" alt="點心 Dim Sum" loading="lazy"><figcaption>點心 · 品質審查長</figcaption></figure>
+            <figure class="pola"><img src="assets/milky.jpg" width="900" height="900" alt="牛奶妹 Milky" loading="lazy"><figcaption>牛奶妹 · 觀察員</figcaption></figure>
+          </div>
           <span class="since">經營中 · 日常運作由自建系統支援</span>
         </article>
-        <article class="carton cool">
+        <article class="carton cool rv">
+          <span class="sticker v">免費指引<br><small>FREE</small></span>
           <h3>EV Ready HK</h3><p class="sub">電動車認證前置指引 EV readiness guide</p>
           <p>evready.hk：俾車廠同入口商嘅免費前期指引同轉介，講清楚類型評定前要做邊幾步；詳細申請另行處理。</p>
           <a class="more" href="https://evready.hk">evready.hk</a>
         </article>
-        <article class="carton">
+        <article class="carton rv">
+          <span class="sticker">第 10 年<br><small>YEAR 10</small></span>
           <h3>Reclaimination</h3><p class="sub">共同創辦人 Co-founder</p>
           <p>2016 年 8 月成立至今。十年嘅合伙生意，同一個創辦人，冇停過。</p>
           <span class="since">2016 年 8 月 至今 · Aug 2016 to present</span>
         </article>
       </div>
-      <p class="enter">下一個副本：落更 Off the Clock</p>
     </div>
   </div>
 </section>
 
-<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
+<!-- ============ PORTAL 03 ============ -->
+<a class="portal p23" href="#w3" data-from="w2">
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/><circle class="d" cx="60" cy="60" r="42" pathLength="100"/></svg>
+  <span class="pl"><small>下一站 NEXT INSTANCE</small><b>03 落更 <i>After Hours</i></b></span>
+  <span class="arw" aria-hidden="true">→</span>
+</a>
 
-<!-- ============ 03 OFF THE CLOCK ============ -->
-<section class="sheet w3" id="w3" data-w="3" data-lane="life" aria-labelledby="h-w3">
+<!-- ============ 03 AFTER HOURS ============ -->
+<section class="sheet w3" id="w3" data-w="3" aria-labelledby="h-w3">
+  <div class="sky" aria-hidden="true">
+    <span class="sun"></span>
+    <svg class="city rv" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 160 V110 h60 V80 h40 V120 h70 V60 h50 V100 h80 V40 h60 V90 h90 V70 h50 V130 h100 V90 h70 V50 h60 V110 h90 V80 h50 V120 h110 V95 h60 V130 h100 V160" pathLength="100"/>
+    </svg>
+    <svg class="mini rv" viewBox="0 0 420 120">
+      <path class="body" d="M30 88 c0-10 6-16 18-18 l30-22 c8-6 16-8 30-8 h70 c20 0 40 6 56 18 l24 14 c18 2 30 8 32 18 v8 h-260 z" pathLength="100"/>
+      <path class="win" d="M86 48 l22-4 v22 h-24 z M118 42 h40 v24 h-40 z M168 42 h24 c14 0 26 4 36 10 l16 14 h-76 z" pathLength="100"/>
+      <circle class="wh" cx="92" cy="96" r="16" pathLength="100"/><circle class="wh" cx="310" cy="96" r="16" pathLength="100"/>
+      <path class="lamp" d="M392 80 l16 2 M24 82 l-16 2" pathLength="100"/>
+    </svg>
+    <span class="road"></span>
+  </div>
   <div class="wrap">
     <div class="side">
       <p class="sheet-no"><b>SHEET 03 / 05</b><br>副本 INSTANCE</p>
@@ -204,36 +234,57 @@
     </div>
     <div class="body">
       <div class="sh">
-        <h2 id="h-w3">落更<span class="en-line">Off the Clock. Dogs, a MINI, and the next exit.</span></h2>
-        <span class="stamp">已通關 Cleared</span>
+        <h2 id="h-w3">落更<span class="en-line">After Hours. Dogs, a MINI, and the next exit.</span></h2>
       </div>
-      <p class="route-note">這條路線先讀這裡。<span class="en-line">This route starts here.</span></p>
-      <p class="lede">兩隻狗佔咗生活好大一部分，亦係所有寵物內容嘅起點；一架 MINI Aceman JCW Style 負責載佢哋四圍去，再去到邊都先搵「出口喺邊」。<br><span class="en-line">Two dogs started every pet story here; a MINI Aceman JCW Style gets them there, and a travel guide figures out which exit to take.</span></p>
+      <p class="lede">三隻狗佔咗生活好大一部分，亦係所有寵物內容嘅起點；一架 MINI Aceman JCW Style 負責載佢哋四圍去，再去到邊都先搵「出口喺邊」。<br><span class="en-line">Three dogs started every pet story here; a MINI Aceman JCW Style gets them there, and a travel guide figures out which exit to take.</span></p>
 
       <div class="dogs">
-        <article class="dog">
-          <img src="assets/dimsum.jpg" width="900" height="900" alt="點心 Dim Sum" loading="lazy">
+        <article class="dog rv">
+          <figure class="pola big"><img src="assets/dimsum.jpg" width="900" height="900" alt="點心 Dim Sum" loading="lazy"><figcaption>點心 Dim Sum · 大姐</figcaption></figure>
           <div><h3>點心<small>Dim Sum</small></h3><span class="r">大姐，2021 年 3 月出世</span><p>活潑，最鍾意食同出門，做任何事都衝第一。</p></div>
         </article>
-        <article class="dog">
-          <img src="assets/milky.jpg" width="900" height="900" alt="牛奶妹 Milky" loading="lazy">
+        <article class="dog rv">
+          <figure class="pola big"><img src="assets/milky.jpg" width="900" height="900" alt="牛奶妹 Milky" loading="lazy"><figcaption>牛奶妹 Milky · 細妹</figcaption></figure>
           <div><h3>牛奶妹<small>Milky</small></h3><span class="r">細妹，街邊執返嚟</span><p>慢熱、觀察力強，最安靜；佢睇清楚先行。</p></div>
+        </article>
+        <article class="dog rv">
+          <figure class="pola big"><img src="assets/dog-mandu.png" width="938" height="814" alt="Mandu" loading="lazy"><figcaption>Mandu · 三妹</figcaption></figure>
+          <div><h3>Mandu</h3><span class="r">三妹，2026 年 5 月出世・混種</span><p>2026 年 10 月開始寄養，之後留低咗；黑白毛色，最鍾意跟住兩位家姐。</p></div>
         </article>
       </div>
 
       <div class="things">
-        <div class="thing"><p class="k">車 Car</p><h3>MINI Aceman JCW Style</h3><p>日常代步，亦係換呔、升級配件同相集拍攝嘅白老鼠。</p><p class="en-line">The daily driver and the test subject for tyres, parts and photo sets.</p></div>
-        <div class="thing"><p class="k">旅行 Travel</p><h3>旅行指南站</h3><p>自建嘅旅行指南網站：每個景點、餐廳都記低由出口行過去嘅路線，手機優先。</p><p class="en-line">A self-built travel guide that starts from the station exit, phone first.</p></div>
+        <div class="thing rv"><p class="k">車 Car</p><h3>MINI Aceman JCW Style</h3><p>日常代步，亦係換呔、升級配件同相集拍攝嘅白老鼠。</p><p class="en-line">The daily driver and the test subject for tyres, parts and photo sets.</p></div>
+        <div class="thing rv"><p class="k">旅行 Travel</p><h3>旅行指南站</h3><p>自建嘅旅行指南網站：每個景點、餐廳都記低由出口行過去嘅路線，手機優先。</p><p class="en-line">A self-built travel guide that starts from the station exit, phone first.</p></div>
       </div>
-      <p class="enter">下一個副本：製作室 The Studio</p>
+
+      <div class="map rv">
+        <svg viewBox="0 0 520 220" role="img" aria-label="旅行指南覆蓋範圍示意圖：香港出發到台灣、韓國、日本">
+          <path class="rt" d="M70 180 C 160 120, 240 140, 300 150" pathLength="100"/>
+          <path class="rt" d="M70 180 C 150 80, 250 60, 330 56" pathLength="100"/>
+          <path class="rt" d="M300 150 C 360 120, 420 100, 450 96" pathLength="100"/>
+          <path class="grid" d="M0 55 H520 M0 110 H520 M0 165 H520 M130 0 V220 M260 0 V220 M390 0 V220"/>
+        </svg>
+        <button class="city home" type="button" data-city="香港 Hong Kong"><i></i><span>香港<small>HK · 出發</small></span></button>
+        <button class="city" type="button" data-task="explorer-3" data-city="台灣 Taiwan"><i></i><span>台灣<small>TW</small></span></button>
+        <button class="city" type="button" data-task="explorer-3" data-city="韓國 Korea"><i></i><span>韓國<small>KR</small></span></button>
+        <button class="city" type="button" data-task="explorer-3" data-city="日本 Japan"><i></i><span>日本<small>JP</small></span></button>
+        <p class="map-cap">旅行指南覆蓋範圍 · 示意圖 Schematic, not to scale<span class="pick" id="pickTxt">揀一個下一站 → Pick your next stop</span></p>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
+<!-- ============ PORTAL 04 ============ -->
+<a class="portal p34" href="#w4" data-from="w3">
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/><circle class="d" cx="60" cy="60" r="42" pathLength="100"/></svg>
+  <span class="pl"><small>下一站 NEXT INSTANCE</small><b>04 製作室 <i>The Studio</i></b></span>
+  <span class="arw" aria-hidden="true">→</span>
+</a>
 
 <!-- ============ 04 THE STUDIO ============ -->
-<section class="sheet w4" id="w4" data-w="4" data-lane="ip" aria-labelledby="h-w4">
+<section class="sheet w4" id="w4" data-w="4" aria-labelledby="h-w4">
+  <div class="bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="side">
       <p class="sheet-no"><b>SHEET 04 / 05</b><br>副本 INSTANCE</p>
@@ -242,38 +293,59 @@
     <div class="body">
       <div class="sh">
         <h2 id="h-w4">製作室<span class="en-line">The Studio. Two brands, four channels, one agent crew.</span></h2>
-        <span class="stamp">已通關 Cleared</span>
       </div>
-      <p class="route-note">這條路線先讀這裡。<span class="en-line">This route starts here.</span></p>
       <p class="lede">個人內容品牌分兩條線：CowPetCare 做寵物健康，粵語同英文各一條頻道；Odd Orbit 係實驗品牌。四條頻道嘅排程、出稿同覆核由 AI agent 管理，人只負責最後決定。<br><span class="en-line">Two personal brands: CowPetCare for pet health in Cantonese and English, and Odd Orbit as the experimental line. AI agents run the schedule; a human signs off.</span></p>
 
+      <div class="nums rv">
+        <div><b class="num" data-n="2">0</b><span>個品牌<br><small>Brands</small></span></div>
+        <div><b class="num" data-n="4">0</b><span>條頻道<br><small>Channels</small></span></div>
+        <div><b class="num" data-n="1">0</b><span>隊 agent<br><small>Agent crew runs the schedule</small></span></div>
+      </div>
+
       <div class="slates">
-        <article class="slate">
-          <div class="head"><span>Slate A</span><span>CowPetCare</span></div>
+        <article class="slate rv">
+          <div class="head"><span><i class="rec"></i>Slate A</span><span>CowPetCare</span></div>
+          <div class="thumb"><span class="play" aria-hidden="true"></span>
+            <svg class="wave" viewBox="0 0 240 40" aria-hidden="true"><rect x="0" y="12" width="6" height="16"/><rect x="10" y="6" width="6" height="28"/><rect x="20" y="14" width="6" height="12"/><rect x="30" y="2" width="6" height="36"/><rect x="40" y="10" width="6" height="20"/><rect x="50" y="16" width="6" height="8"/><rect x="60" y="4" width="6" height="32"/><rect x="70" y="12" width="6" height="16"/><rect x="80" y="8" width="6" height="24"/><rect x="90" y="18" width="6" height="4"/><rect x="100" y="2" width="6" height="36"/><rect x="110" y="14" width="6" height="12"/><rect x="120" y="6" width="6" height="28"/><rect x="130" y="12" width="6" height="16"/><rect x="140" y="16" width="6" height="8"/><rect x="150" y="4" width="6" height="32"/><rect x="160" y="10" width="6" height="20"/><rect x="170" y="14" width="6" height="12"/><rect x="180" y="2" width="6" height="36"/><rect x="190" y="12" width="6" height="16"/><rect x="200" y="8" width="6" height="24"/><rect x="210" y="16" width="6" height="8"/><rect x="220" y="6" width="6" height="28"/><rect x="230" y="12" width="6" height="16"/></svg>
+          </div>
           <div class="in">
             <h3>CowPetCare</h3>
             <p>以點心同牛奶妹做角色嘅寵物健康短片。IG 用粵話講日常，YouTube 用英文講原理。</p>
-            <div class="handles"><a href="https://www.instagram.com/cowpetcare/">IG @cowpetcare，粵語短片</a><a href="https://www.youtube.com/@CowPetCare">YouTube CowPetCare，英文</a></div>
+            <div class="handles"><a href="https://www.instagram.com/cowpetcare/" data-task="creator-3">IG @cowpetcare，粵語短片</a><a href="https://www.youtube.com/@CowPetCare" data-task="creator-3">YouTube CowPetCare，英文</a></div>
           </div>
         </article>
-        <article class="slate">
-          <div class="head"><span>Slate B</span><span>Odd Orbit</span></div>
+        <article class="slate rv">
+          <div class="head"><span><i class="rec"></i>Slate B</span><span>Odd Orbit</span></div>
+          <div class="thumb"><span class="play" aria-hidden="true"></span>
+            <svg class="wave" viewBox="0 0 240 40" aria-hidden="true"><rect x="0" y="16" width="6" height="8"/><rect x="10" y="8" width="6" height="24"/><rect x="20" y="12" width="6" height="16"/><rect x="30" y="4" width="6" height="32"/><rect x="40" y="14" width="6" height="12"/><rect x="50" y="2" width="6" height="36"/><rect x="60" y="12" width="6" height="16"/><rect x="70" y="18" width="6" height="4"/><rect x="80" y="6" width="6" height="28"/><rect x="90" y="12" width="6" height="16"/><rect x="100" y="10" width="6" height="20"/><rect x="110" y="16" width="6" height="8"/><rect x="120" y="4" width="6" height="32"/><rect x="130" y="12" width="6" height="16"/><rect x="140" y="8" width="6" height="24"/><rect x="150" y="14" width="6" height="12"/><rect x="160" y="2" width="6" height="36"/><rect x="170" y="12" width="6" height="16"/><rect x="180" y="8" width="6" height="24"/><rect x="190" y="16" width="6" height="8"/><rect x="200" y="4" width="6" height="32"/><rect x="210" y="12" width="6" height="16"/><rect x="220" y="8" width="6" height="24"/><rect x="230" y="14" width="6" height="12"/></svg>
+          </div>
           <div class="in">
             <h3>Odd Orbit</h3>
             <p>實驗品牌：冇固定題材，邊樣好玩試邊樣；資訊、meme 同 3D 片都出，係新形式嘅試驗場。</p>
-            <div class="handles"><a href="https://www.instagram.com/oddorbithq/">IG @oddorbithq</a></div>
+            <div class="handles"><a href="https://www.instagram.com/oddorbithq/" data-task="creator-3">IG @oddorbithq</a></div>
           </div>
         </article>
       </div>
-      <p class="enter">下一個副本：霓虹都市 Neon City</p>
     </div>
   </div>
 </section>
 
-<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
+<!-- ============ PORTAL 05 ============ -->
+<a class="portal p45" href="#w5" data-from="w4">
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/><circle class="d" cx="60" cy="60" r="42" pathLength="100"/></svg>
+  <span class="pl"><small>下一站 NEXT INSTANCE</small><b>05 霓虹都市 <i>Neon City</i></b></span>
+  <span class="arw" aria-hidden="true">→</span>
+</a>
 
 <!-- ============ 05 NEON CITY ============ -->
-<section class="sheet w5" id="w5" data-w="5" data-lane="city" aria-labelledby="h-w5">
+<section class="sheet w5" id="w5" data-w="5" aria-labelledby="h-w5">
+  <div class="skyline" aria-hidden="true">
+    <svg class="rv" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice">
+      <path class="sk" d="M0 200 V120 h50 V70 h40 V130 h60 V30 h50 V110 h70 V60 h50 V150 h80 V90 h60 V40 h40 V120 h70 V80 h50 V160 h90 V50 h60 V130 h80 V100 h50 V200" pathLength="100"/>
+      <path class="sk" d="M60 70 V30 M300 30 V0 M520 60 V20 M760 40 V0 M1000 50 V10" pathLength="100"/>
+      <path class="neon" d="M0 200 H1200" pathLength="100"/>
+    </svg>
+  </div>
   <div class="wrap">
     <div class="side">
       <p class="sheet-no"><b>SHEET 05 / 05</b><br>副本 INSTANCE</p>
@@ -282,12 +354,17 @@
     <div class="body">
       <div class="sh">
         <h2 id="h-w5"><span class="aurora">霓虹都市</span><span class="en-line">Neon City. One brain, many rooms, every cell with a source.</span></h2>
-        <span class="stamp">已通關 Cleared</span>
       </div>
-      <p class="route-note">這條路線先讀這裡。<span class="en-line">This route starts here.</span></p>
       <p class="lede">自建嘅 AI agent 系統：六層架構、六個 loop，撐起上面四個副本嘅日常運作。設計原則得五句，但每一句都係踩過坑先寫落嘅。<br><span class="en-line">A self-built agent system, six layers and six loops, running the day-to-day of every instance above. Five principles, each earned the hard way.</span></p>
 
-      <div class="principles">
+      <div class="nums rv">
+        <div><b class="num" data-n="6">0</b><span>層架構<br><small>Layers</small></span></div>
+        <div><b class="num" data-n="6">0</b><span>個 loop<br><small>Loops</small></span></div>
+        <div><b class="num" data-n="5">0</b><span>句設計原則<br><small>Principles</small></span></div>
+        <div><b class="num" data-n="15">0</b><span>個公開 demo<br><small>Public tool demos</small></span></div>
+      </div>
+
+      <div class="principles rv">
         <div><b>一個腦多間房</b><small>One brain, many rooms</small></div>
         <div><b>每格數據都要有出處</b><small>Every cell has a source</small></div>
         <div><b>制度代替記性</b><small>Systems over memory</small></div>
@@ -299,25 +376,29 @@
 
       <h3 class="tools-h">工具目錄 Tools</h3>
       <p class="tools-p">15 個公開 demo，認證、寵物、旅行同系統管理都有；首八個如下。<span class="en-line">Fifteen public demos; eight shown here, the full index on the tools page.</span></p>
-      <div class="tools">
-        <a href="/tools"><b>EV Dashboard</b><small>認證 / 車輛資料板</small></a>
-        <a href="/tools"><b>TA001 審閱台</b><small>認證 / 逐項覆核</small></a>
-        <a href="/tools"><b>類型評定進度板</b><small>認證 / 進度</small></a>
-        <a href="/tools"><b>RM 文件檢驗</b><small>認證 / 文件</small></a>
-        <a href="/tools"><b>寵物管家</b><small>寵物 / 日常管理</small></a>
-        <a href="/tools"><b>CowPetStore</b><small>寵物 / 選物店</small></a>
-        <a href="/tools"><b>旅行指南</b><small>旅行 / 景點路線</small></a>
-        <a href="/tools"><b>Car Finder</b><small>車 / 搵車</small></a>
-        <a href="/tools" class="all"><b>全部 15 個工具</b><small>開啟工具目錄 Open the index</small></a>
+      <div class="tools rv">
+        <a href="tools.html" data-task="engineer-3"><b>EV Dashboard</b><small>認證 / 車輛資料板</small></a>
+        <a href="tools.html" data-task="engineer-3"><b>TA001 審閱台</b><small>認證 / 逐項覆核</small></a>
+        <a href="tools.html" data-task="engineer-3"><b>類型評定進度板</b><small>認證 / 進度</small></a>
+        <a href="tools.html" data-task="engineer-3"><b>RM 文件檢驗</b><small>認證 / 文件</small></a>
+        <a href="tools.html" data-task="engineer-3"><b>寵物管家</b><small>寵物 / 日常管理</small></a>
+        <a href="tools.html" data-task="engineer-3"><b>CowPetStore</b><small>寵物 / 選物店</small></a>
+        <a href="tools.html" data-task="engineer-3"><b>旅行指南</b><small>旅行 / 景點路線</small></a>
+        <a href="tools.html" data-task="engineer-3"><b>Car Finder</b><small>車 / 搵車</small></a>
+        <a href="tools.html" class="all" data-task="engineer-3"><b>全部 15 個工具</b><small>開啟工具目錄 Open the index</small></a>
       </div>
-      <a class="btn primary" href="/tools">進入工具目錄 Enter the tools index</a>
+      <a class="btn primary" href="tools.html">進入工具目錄 Enter the tools index</a>
       <a class="btn" href="/ai">AI 操作筆記 AI notes</a>
-      <p class="enter">最後一頁：封底 Colophon</p>
     </div>
   </div>
 </section>
 
-<div class="corridor" aria-hidden="true"><div class="floor"></div></div>
+<!-- ============ PORTAL END ============ -->
+<a class="portal p56" href="#contact" data-from="w5">
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/><circle class="d" cx="60" cy="60" r="42" pathLength="100"/></svg>
+  <span class="pl"><small>最後一站 FINAL</small><b>封底 <i>Colophon · Contact</i></b></span>
+  <span class="arw" aria-hidden="true">→</span>
+</a>
 
 <!-- ============ 06 COLOPHON ============ -->
 <section class="sheet colophon" id="contact" aria-labelledby="h-end">
@@ -335,14 +416,14 @@
         <a class="btn ghost" href="https://github.com/SunnyCSL" rel="me">GitHub SunnyCSL</a>
         <a class="btn ghost" href="https://nxe.com.hk">NextE Limited</a>
       </div>
-      <address>陳思朗 Sunny Chan（Chan Sze Long）· Hong Kong · 本頁為設計樣板，未上線</address>
+      <address>陳思朗 Sunny Chan（Chan Sze Long）· Hong Kong </address>
     </div>
   </div>
 </section>
 
 </main>
-<footer class="wrap"><span>© 2026 陳思朗 Sunny Chan</span></footer>
+<footer class="wrap"><span>© 2026 陳思朗 Sunny Chan</span> <span class="legal-links"><a href="privacy.html">私隱政策</a> · <a href="terms.html">服務條款</a> · <a href="cookies.html">Cookie 政策</a> · <a href="refund.html">退款政策</a></span></footer>
 
-<script src="assets/hybrid.js"></script>
+<div class="pack" id="pack" aria-hidden="true"><img src="assets/dog-dimsum.png" alt="點心 Dim Sum"><img src="assets/dog-milky.png" alt="牛奶妹 Milky"><img src="assets/dog-mandu.png" alt="Mandu"></div>
 </body>
 </html>

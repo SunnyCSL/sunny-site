@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sunnychanszelong.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://sunnychanszelong.com/tools</loc>
@@ -71,5 +71,21 @@
   <url>
     <loc>https://sunnychanszelong.com/tools/album</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://sunnychanszelong.com/privacy.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://sunnychanszelong.com/terms.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://sunnychanszelong.com/cookies.html</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://sunnychanszelong.com/refund.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>
