@@ -25,6 +25,28 @@ const SECURITY_TXT =
   "Preferred-Languages: en, zh-Hant\n" +
   "Canonical: https://sunnychanszelong.com/.well-known/security.txt\n";
 
+const ROBOTS_TXT =
+  "User-agent: *\nAllow: /\n\n" +
+  "# AI crawlers: no scraping or model training (see Terms of Use)\n" +
+  "User-agent: GPTBot\nDisallow: /\n" +
+  "User-agent: ChatGPT-User\nDisallow: /\n" +
+  "User-agent: OAI-SearchBot\nDisallow: /\n" +
+  "User-agent: ClaudeBot\nDisallow: /\n" +
+  "User-agent: Claude-Web\nDisallow: /\n" +
+  "User-agent: anthropic-ai\nDisallow: /\n" +
+  "User-agent: CCBot\nDisallow: /\n" +
+  "User-agent: Google-Extended\nDisallow: /\n" +
+  "User-agent: Applebot-Extended\nDisallow: /\n" +
+  "User-agent: PerplexityBot\nDisallow: /\n" +
+  "User-agent: Bytespider\nDisallow: /\n" +
+  "User-agent: Amazonbot\nDisallow: /\n" +
+  "User-agent: FacebookBot\nDisallow: /\n" +
+  "User-agent: Meta-ExternalAgent\nDisallow: /\n" +
+  "User-agent: cohere-ai\nDisallow: /\n" +
+  "User-agent: img2dataset\nDisallow: /\n" +
+  "\n# Content signals (Cloudflare): search ok; no AI training or AI input\n" +
+  "User-agent: *\nContent-Signal: search=yes, ai-train=no, ai-input=no\n";
+
 function secure(resp) {
   const headers = new Headers(resp.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
@@ -43,6 +65,13 @@ export default {
       url.protocol = "https:";
       url.port = "";
       return secure(Response.redirect(url.toString(), 301));
+    }
+    if (url.pathname === "/robots.txt") {
+      return secure(
+        new Response(ROBOTS_TXT, {
+          headers: { "content-type": "text/plain; charset=utf-8" },
+        }),
+      );
     }
     if (url.pathname === "/.well-known/security.txt") {
       return secure(
