@@ -521,3 +521,11 @@ footer{padding:0 0 24px}
 footer .legal-links{font-size:13px;color:var(--ink-3)}
 footer .legal-links a{text-decoration:none}
 footer .legal-links a:hover{color:var(--violet)}
+
+/* w3 dusk scene artwork (replaces shape-built car) */
+.sky.art{height:auto;background:var(--dusk-a)}
+.sky.art img{position:static;display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){
+  .sky.art img{animation:dusk-drift 30s var(--ease) infinite alternate}
+  @keyframes dusk-drift{from{transform:scale(1.02) translateX(-.5%)}to{transform:scale(1.02) translateX(.5%)}}
+}
