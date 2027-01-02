@@ -308,6 +308,26 @@ LEDGER = [
     ("followuptriage", "跟進清單整理", "Follow-up Triage", "系統", "等緊廠方、署方定自己回覆嘅事項，逐項分級。"),
 ]
 
+
+
+ICONS = {
+    'evdash': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5a8 8 0 1 1 15 0"/><path d="M12 16.5l4-5.5"/><path d="M8.5 16.5h7"/></svg>',
+    'tareview': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.6 9.2l2 2 4.3-4.3"/><path d="M8.6 14h6.8"/><path d="M8.6 17h4.4"/></svg>',
+    'taboard': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.2 4.5v15"/><path d="M14.8 4.5v15"/><path d="M6 8h1.2"/><path d="M11.7 8h1.2"/><path d="M17.3 8h1.2"/></svg>',
+    'rm': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 20H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5"/><path d="M8 8.5h7"/><path d="M8 12h4"/><circle cx="16.3" cy="15.3" r="3"/><path d="M18.5 17.5 21 20"/></svg>',
+    'ta001tool': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.5"/><path d="M10.5 9.5h3"/><path d="M12.3 8.1 13.7 9.5 12.3 10.9"/><path d="M13.5 14.5h-3"/><path d="M11.7 13.1 10.3 14.5 11.7 15.9"/></svg>',
+    'dn': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9.5H3z"/><path d="M14 10.5h3.6L21 14v2.5h-7z"/><circle cx="7" cy="17.8" r="1.7"/><circle cx="16.8" cy="17.8" r="1.7"/></svg>',
+    'album': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L8.8 6h6.4l1.6 2.5H20v10.5H4z"/><circle cx="12" cy="13.3" r="3.2"/></svg>',
+    'petmed': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="9.3" r="1.7"/><circle cx="10.6" cy="6.7" r="1.7"/><circle cx="14.3" cy="6.7" r="1.7"/><circle cx="17.4" cy="9.3" r="1.7"/><path d="M12 12.4c2.9 0 5.2 2 5.2 4.2 0 1.5-1.2 2.6-2.8 2.6-1 0-1.7-.5-2.4-.5s-1.4.5-2.4.5c-1.6 0-2.8-1.1-2.8-2.6 0-2.2 2.3-4.2 5.2-4.2z"/></svg>',
+    'cowpetstore': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',
+    'cowpetadmin': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16"/><circle cx="9" cy="8" r="2.1"/><path d="M4 16h16"/><circle cx="15" cy="16" r="2.1"/></svg>',
+    'study': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.6c2.4-1 5.3-1 7.5.5 2.2-1.5 5.1-1.5 7.5-.5v13c-2.4-1-5.3-1-7.5.5-2.2-1.5-5.1-1.5-7.5-.5z"/><path d="M12 6.1v13"/></svg>',
+    'cars': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M4.3 11h5.4"/><path d="M14.3 11h5.4"/><path d="M12 14.4V20"/></svg>',
+    'travel': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.4-5.6 6.4-11a6.4 6.4 0 1 0-12.8 0C5.6 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+    'services': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="6.2" rx="1.6"/><rect x="4" y="13.3" width="16" height="6.2" rx="1.6"/><circle cx="7.6" cy="7.6" r=".9" fill="currentColor" stroke="none"/><circle cx="7.6" cy="16.4" r=".9" fill="currentColor" stroke="none"/></svg>',
+    'followuptriage': '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.6l1.9 1.9 3.3-3.4"/><path d="M11.5 6.8h8.5"/><path d="M4 14l1.9 1.9 3.3-3.4"/><path d="M11.5 14.2h8.5"/><path d="M11.5 19.5h5.5"/></svg>',
+}
+
 TOOLS_HEAD = """<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -329,6 +349,8 @@ TOOLS_HEAD = """<head>
 def build_index():
     rows = "".join(
         f'<a class="row" href="/tools/{slug}"><span class="n">{i:02d}</span>'
+        f'<span class="ti" aria-hidden="true">{ICONS.get(slug, "")}</span>'
+        
         f'<b>{esc(big)}<small>{esc(small)}</small></b>'
         f'<span class="cat">{esc(cat)}</span><p>{esc(purpose)}</p></a>\n    '
         for i, (slug, big, small, cat, purpose) in enumerate(LEDGER, 1)
@@ -348,7 +370,7 @@ def build_index():
     <div class="count"><span><b>{len(LEDGER)}</b> 個工具 tools</span><span><b>5</b> 個類別 categories</span><span>全部公開 demo · all public demos</span></div>
   </section>
   <section class="ledger" aria-label="工具清單 Tool list">
-    <div class="head"><span>No.</span><span>工具 Tool</span><span>類別 Category</span><span>用途 Purpose</span></div>
+    <div class="head"><span>No.</span><span></span><span>工具 Tool</span><span>類別 Category</span><span>用途 Purpose</span></div>
     {rows}</section>
 </main>
 </body>
