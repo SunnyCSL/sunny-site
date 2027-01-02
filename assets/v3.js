@@ -1,6 +1,6 @@
 /* v3 — dossier without roles: nav/rail active, sheen/leak, parallax, reveal, counters; three dogs walk while you scroll and rest when you stop. External file: prod CSP script-src 'self'. */
 (function () {
-  var ORDER = ['w1', 'w2', 'w3', 'w4', 'w5'];
+  var ORDER = ['w1', 'w5', 'w2', 'w3', 'w4'];
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
