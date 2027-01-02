@@ -529,3 +529,21 @@ footer .legal-links a:hover{color:var(--violet)}
   .sky.art img{animation:dusk-drift 30s var(--ease) infinite alternate}
   @keyframes dusk-drift{from{transform:scale(1.02) translateX(-.5%)}to{transform:scale(1.02) translateX(.5%)}}
 }
+
+/* ---------- dark mode (auto, follows OS) ---------- */
+html{color-scheme:light dark}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#100D1C; --paper-2:#1A1630; --paper-3:#211B38;
+    --ink:#F2EEFF; --ink-2:#C0B7DA; --ink-3:#968DB5;
+    --violet:#A78BFA; --violet-2:#B69CFF; --violet-3:#C4B5FD; --violet-soft:#4A3A72;
+    --line:rgba(196,181,253,.14); --line-strong:rgba(196,181,253,.30);
+    --w2-paper:#17141F; --w2-rule:#3A3148; --w2-tint:#221B30;
+    --w3-paper:#171420; --w3-rule:#3B3147; --w3-tint:#221B2E;
+  }
+  .pola{background:#EFEAF8}
+  .pola figcaption{color:#3F3856}
+  .sticker{color:var(--ink-900)}
+  .carton{box-shadow:6px 6px 0 var(--w2-tint),0 10px 24px rgba(0,0,0,.35)}
+  .carton.cool{box-shadow:6px 6px 0 var(--paper-3),0 10px 24px rgba(0,0,0,.35)}
+}
